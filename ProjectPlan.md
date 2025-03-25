@@ -122,7 +122,5 @@ I have identified multiple risks with the project. I have made a table below wit
 ### Risk Analysis comments
 
 1. There are many exams scheduled during the period provided to produce the 2D game. To be able and prepare properly for the exams and also make the game at the same time I need a proper schedule.
-<br>
 2. Not knowing exactly how many lessons I have to complete the task at hand can make it difficult to plan accordingly. To solve this issue we have been given the right to use agile planning style which means I can change the planning if needed and adapt to the situation at hand.
-<br>
 3. Due to my inexperience I may have set my goals too high which can greatly unmotivate me but also make me fall behind on my schedule and deadlines. My solution to that is to focus a lot more on the project planning and actually set proper and achievable goals that are neither too easy nor too difficult to accomplish.
