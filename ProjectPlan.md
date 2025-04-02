@@ -17,7 +17,7 @@ The main assignment is to create a game but, in this course, we are also graded 
 
 >### Rules
 >>**Naming**
->>>Variables should start with a lowercase letter and if it's a multiple word variable the next word should be connected to the previous one and start with a capital letter.
+>>>Variables should start with a capital letter and if it's a multiple word variable the next word should be connected to the previous one and start with a capital letter. (Godot uses the same style of naming as default)
 >>
 >>**Saving**
 >>>The work will be saved and backed up on GitHub via commits instead of just being saved locally.
