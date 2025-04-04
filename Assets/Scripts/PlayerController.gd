@@ -1,32 +1,33 @@
 extends CharacterBody2D
 class_name PlayerController
 
-@export var Speed = 10.0
+@export var PlayerSpeed = 7.5
 @export var JumpPower = 10.0
+@export var JumpLimit: float = 2.0
+var JumpCount: float
 
 var SpeedMultiplier = 30.0
 var JumpMultiplier = -30.0
 var Direction = 0
 
-#const SPEED = 300.0
-#const JUMP_VELOCITY = -400.0
-
-
+		
 func _physics_process(delta: float) -> void:
+	# Handle jump.
+	if Input.is_action_just_pressed("Jump") and JumpCount > 1:
+		velocity.y = JumpPower * JumpMultiplier
+		JumpCount -= 1
+	
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-
-	# Handle jump.
-	if Input.is_action_just_pressed("Jump") and is_on_floor():
-		velocity.y = JumpPower * JumpMultiplier
-
+	else:
+		JumpCount = JumpLimit
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	Direction = Input.get_axis("MoveLeft", "MoveRight")
 	if Direction:
-		velocity.x = Direction * Speed * SpeedMultiplier
+		velocity.x = Direction * PlayerSpeed * SpeedMultiplier
 	else:
-		velocity.x = move_toward(velocity.x, 0, Speed * SpeedMultiplier)
+		velocity.x = move_toward(velocity.x, 0, PlayerSpeed * SpeedMultiplier)
 
 	move_and_slide()
