@@ -1,6 +1,7 @@
 extends CharacterBody2D
 class_name PlayerController
 
+@export var Health = 100.0
 @export var PlayerSpeed = 7.5
 @export var JumpPower = 10.0
 @export var JumpLimit: float = 2.0

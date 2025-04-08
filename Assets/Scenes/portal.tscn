@@ -1,36 +1,12 @@
-[gd_scene load_steps=17 format=3 uid="uid://clofqeub2tfhd"]
+[gd_scene load_steps=11 format=3 uid="uid://clofqeub2tfhd"]
 
 [ext_resource type="Script" uid="uid://dxl4usm7reeex" path="res://Assets/Scripts/Portal.gd" id="1_3qnth"]
 [ext_resource type="Texture2D" uid="uid://c06xn2immter0" path="res://Assets/Scenes/Tiles/Lvl 1 tileset/PClosing.png" id="2_w4psj"]
 [ext_resource type="Texture2D" uid="uid://cn5slgtl1vt3o" path="res://Assets/Scenes/Tiles/Lvl 1 tileset/Portal.png" id="3_6erhx"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_7niy4"]
-atlas = ExtResource("2_w4psj")
-region = Rect2(0, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1eajw"]
-atlas = ExtResource("2_w4psj")
-region = Rect2(48, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_4ttbl"]
-atlas = ExtResource("2_w4psj")
-region = Rect2(96, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8woqu"]
-atlas = ExtResource("2_w4psj")
-region = Rect2(0, 48, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_brob1"]
-atlas = ExtResource("2_w4psj")
-region = Rect2(48, 48, 48, 48)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_mid82"]
 atlas = ExtResource("2_w4psj")
 region = Rect2(96, 48, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_motcw"]
-atlas = ExtResource("2_w4psj")
-region = Rect2(0, 96, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xlc4q"]
 atlas = ExtResource("3_6erhx")
@@ -52,28 +28,10 @@ region = Rect2(48, 48, 48, 48)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_7niy4")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_1eajw")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_4ttbl")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8woqu")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_brob1")
-}, {
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_mid82")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_motcw")
 }],
 "loop": true,
-"name": &"Closing",
+"name": &"Closed",
 "speed": 7.0
 }, {
 "frames": [{
@@ -103,10 +61,11 @@ script = ExtResource("1_3qnth")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_1kg6k")
-animation = &"Idle"
-autoplay = "Idle"
+animation = &"Closed"
+autoplay = "Closed"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
 shape = SubResource("CircleShape2D_dup2w")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
