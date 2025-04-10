@@ -103,6 +103,10 @@ script = ExtResource("1_aee6e")
 [node name="Camera2D" type="Camera2D" parent="."]
 offset = Vector2(0, -30)
 zoom = Vector2(3, 3)
+limit_left = 65
+limit_top = 33
+limit_right = 4295
+limit_bottom = 781
 
 [node name="PlayerAnimator" type="Node2D" parent="." node_paths=PackedStringArray("player_controller", "animation_player", "sprite")]
 script = ExtResource("1_b2ifw")

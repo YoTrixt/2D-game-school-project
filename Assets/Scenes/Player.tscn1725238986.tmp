@@ -1,0 +1,128 @@
+[gd_scene load_steps=11 format=3 uid="uid://b010vaq5shj3x"]
+
+[ext_resource type="Texture2D" uid="uid://bcpux06o3dah2" path="res://Assets/Characters/Pink Slime/Slime Pink Animation Collection.png" id="1_6cd4h"]
+[ext_resource type="Script" uid="uid://bdppe1i44kocs" path="res://Assets/Scripts/PlayerController.gd" id="1_aee6e"]
+[ext_resource type="Script" uid="uid://b6xqbx6xd3ck1" path="res://Assets/Scripts/PlayerAnimator.gd" id="1_b2ifw"]
+
+[sub_resource type="Animation" id="Animation_mifcl"]
+resource_name = "Pink Fall"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerAnimator/Sprite2D:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Rect2(160, 96, 32, 32), Rect2(192, 96, 32, 32), Rect2(224, 96, 32, 32)]
+}
+
+[sub_resource type="Animation" id="Animation_3e2tf"]
+resource_name = "Pink Idle"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerAnimator/Sprite2D:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Rect2(0, 32, 32, 32), Rect2(32, 32, 32, 32), Rect2(64, 32, 32, 32), Rect2(96, 32, 32, 32), Rect2(96, 32, 32, 32)]
+}
+
+[sub_resource type="Animation" id="Animation_e5q2x"]
+resource_name = "Pink Jump"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerAnimator/Sprite2D:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Rect2(96, 96, 32, 32), Rect2(96, 96, 32, 32), Rect2(96, 96, 32, 32)]
+}
+
+[sub_resource type="Animation" id="Animation_aee6e"]
+resource_name = "walk"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerAnimator/Sprite2D:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Rect2(0, 64, 32, 32), Rect2(32, 64, 32, 32), Rect2(64, 64, 32, 32), Rect2(96, 64, 32, 32), Rect2(128, 64, 32, 32), Rect2(160, 64, 32, 32), Rect2(0, 64, 32, 32)]
+}
+
+[sub_resource type="Animation" id="Animation_b2ifw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerAnimator/Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(0, 0, 32, 32)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_aee6e"]
+_data = {
+&"Pink Fall": SubResource("Animation_mifcl"),
+&"Pink Idle": SubResource("Animation_3e2tf"),
+&"Pink Jump": SubResource("Animation_e5q2x"),
+&"Pink Walk": SubResource("Animation_aee6e"),
+&"RESET": SubResource("Animation_b2ifw")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3e2tf"]
+size = Vector2(13, 26)
+
+[node name="Player" type="CharacterBody2D"]
+platform_on_leave = 2
+script = ExtResource("1_aee6e")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+offset = Vector2(0, -30)
+zoom = Vector2(3, 3)
+
+[node name="PlayerAnimator" type="Node2D" parent="." node_paths=PackedStringArray("player_controller", "animation_player", "sprite")]
+script = ExtResource("1_b2ifw")
+player_controller = NodePath("..")
+animation_player = NodePath("AnimationPlayer")
+sprite = NodePath("Sprite2D")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PlayerAnimator"]
+root_node = NodePath("../..")
+libraries = {
+&"": SubResource("AnimationLibrary_aee6e")
+}
+autoplay = "Pink Idle"
+
+[node name="Sprite2D" type="Sprite2D" parent="PlayerAnimator"]
+texture_filter = 1
+texture = ExtResource("1_6cd4h")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, 3)
+shape = SubResource("RectangleShape2D_3e2tf")

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://71ycjbd7gq04"
-path="res://.godot/imported/Enemies1.png-20094a45b9b87a5afdccdd2adec339e5.ctex"
+uid="uid://cy0nyslyfalt4"
+path="res://.godot/imported/Mushroom-Run.png-7820af383d4b98cac3f8d9d177db7743.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Characters/Enemies/Enemies1.png"
-dest_files=["res://.godot/imported/Enemies1.png-20094a45b9b87a5afdccdd2adec339e5.ctex"]
+source_file="res://Assets/Characters/Enemies/Mushroom/Mushroom-Run.png"
+dest_files=["res://.godot/imported/Mushroom-Run.png-7820af383d4b98cac3f8d9d177db7743.ctex"]
 
 [params]
 
