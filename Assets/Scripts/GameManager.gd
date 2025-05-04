@@ -1,5 +1,11 @@
 extends Node
 
+#GameManager.gd handles global variables and functions for easier access
+
+#PlayerBody helps access the player character easier
+var PlayerBody: CharacterBody2D
+var PlayerDmg: int
+
 var CurrentLevel = 1
 var LevelPath = "res://Assets/Scenes/Levels/"
 

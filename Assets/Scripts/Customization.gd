@@ -1,0 +1,64 @@
+extends Node2D
+
+@onready var PlayerCam = $Player/Camera2D
+@onready var pickers := {
+	"Head": $VBoxContainer/Head/HeadPicker,
+	"Body": $VBoxContainer/Body/BodyPicker,
+	"Scarf": $VBoxContainer/Scarf/ScarfPicker,
+	"Eyes": $VBoxContainer/Eyes/EyesPicker,
+	"Outline": $VBoxContainer/Outline/OutlinePicker
+}
+@onready var Character := $Player/Character
+
+var save_path := "user://character_customization.ini"
+
+func _ready():
+	PlayerCam.enabled = false
+	GameManager.PlayerBody.set_physics_process(false)
+	load_customization()
+
+func _on_head_picker_color_changed(color):
+	Character.set_color("Head", color)
+
+func _on_body_picker_color_changed(color):
+	Character.set_color("Body", color)
+
+func _on_scarf_picker_color_changed(color):
+	Character.set_color("Scarf", color)
+
+func _on_eyes_picker_color_changed(color):
+	Character.set_color("Eyes", color)
+
+func _on_outline_picker_color_changed(color):
+	Character.set_color("Outline", color)
+
+func _on_save_button_pressed():
+	save_customization()
+
+func save_customization():
+	var config_file := ConfigFile.new()
+	for part in pickers.keys():
+		config_file.set_value("Customization", part, pickers[part].color)
+	
+	var error := config_file.save(save_path)
+	if error != OK:
+		print("Save customization error: ", error)
+	else:
+		print("Customization saved successfully!")
+
+func load_customization():
+	var config_file := ConfigFile.new()
+	var error := config_file.load(save_path)
+
+	if error != OK:
+		print("Load customization error: ", error)
+		# fallback to white
+		for part in pickers.keys():
+			pickers[part].color = Color.WHITE
+			Character.set_color(part, Color.WHITE)
+		return
+
+	for part in pickers.keys():
+		var color: Color = config_file.get_value("Customization", part, Color.WHITE)
+		pickers[part].color = color
+		Character.set_color(part, color)

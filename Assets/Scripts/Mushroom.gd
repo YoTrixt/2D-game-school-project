@@ -1,9 +1,8 @@
 extends CharacterBody2D
-
 class_name MushroomEnemy
 
 @export var MushroomSpeed = 30.0 
-var IsChasing: bool = false
+var IsChasing: bool = true
 
 var MaxHealth = 70.0
 var MinHealth = 0.0
@@ -15,15 +14,20 @@ var Dmg = 15.0
 var DealingDmg: bool = false
 
 var Dir: Vector2
-var KnockbackForce = 200.0
+var KnockbackForce = -100.0
 var IsWandering: bool = true
 const gravity = 900.0
 
+var Player: CharacterBody2D
+var PlayerInArea = false
 
 func _process(delta):
 	if !is_on_floor():
 		velocity.y += gravity * delta
 		velocity.x = 0.0
+	
+	Player = GameManager.PlayerBody
+	
 	move(delta)
 	handle_animation()
 	move_and_slide()
@@ -32,6 +36,13 @@ func move(delta):
 	if !Dead:
 		if !IsChasing:
 			velocity += Dir * MushroomSpeed * delta
+		elif IsChasing and !ReceivingDmg:
+			var DirToPlayer = position.direction_to(Player.position) * MushroomSpeed
+			velocity.x = DirToPlayer.x
+			Dir.x = abs(velocity.x) / velocity.x
+		elif ReceivingDmg:
+			var KnockbackDir = position.direction_to(Player.position) * KnockbackForce
+			velocity.x = KnockbackDir.x
 		IsWandering = true
 	elif Dead:
 		velocity.x = 0.0
@@ -67,3 +78,18 @@ func _on_direction_timer_timeout():
 func choose(array):
 	array.shuffle()
 	return array.front()
+
+
+func _on_hitbox_area_entered():
+	var Dmg = GameManager.PlayerDmg
+	#if area == GameManager.PlayerDamageZone:
+	#	take_damage(Dmg)
+
+func take_damage(Dmg):
+	Health -= Dmg
+	ReceivingDmg = true
+	if Health <= MinHealth:
+		Health = MinHealth
+		Dead = true
+	print(str(self), "health is", Health)
+		
