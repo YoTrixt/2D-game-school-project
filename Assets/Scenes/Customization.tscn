@@ -1,27 +1,134 @@
-[gd_scene load_steps=3 format=3 uid="uid://btmewbnpxg4hc"]
+[gd_scene load_steps=14 format=3 uid="uid://btmewbnpxg4hc"]
 
 [ext_resource type="Script" uid="uid://dhukkhhrpigh0" path="res://Assets/Scripts/Customization.gd" id="1_f7jys"]
 [ext_resource type="PackedScene" uid="uid://b010vaq5shj3x" path="res://Assets/Scenes/Player.tscn" id="1_td8rk"]
+[ext_resource type="FontFile" uid="uid://bjr6irn0pax7f" path="res://GrapeSoda.ttf" id="3_0mfb6"]
+[ext_resource type="Texture2D" uid="uid://ba2vrrgrh43go" path="res://BackArrow.png" id="4_e8jaf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0mfb6"]
+bg_color = Color(0.4, 0.698039, 0.698039, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0mfb6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e8jaf"]
+bg_color = Color(0.65834, 0.65834, 0.65834, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_size = 10
+shadow_offset = Vector2(5, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_umxmq"]
+bg_color = Color(0.473976, 0.473976, 0.473976, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_size = 10
+shadow_offset = Vector2(5, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t8sbl"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_size = 10
+shadow_offset = Vector2(5, 5)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6kjo4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jkfus"]
+bg_color = Color(0.65834, 0.65834, 0.65834, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_size = 10
+shadow_offset = Vector2(5, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_517br"]
+bg_color = Color(0.473976, 0.473976, 0.473976, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_size = 10
+shadow_offset = Vector2(5, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mgu8u"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_size = 10
+shadow_offset = Vector2(5, 5)
 
 [node name="Customization" type="Node2D"]
 script = ExtResource("1_f7jys")
 
+[node name="Panel" type="Panel" parent="."]
+texture_filter = 1
+offset_right = 1920.0
+offset_bottom = 1080.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_0mfb6")
+
 [node name="Player" parent="." instance=ExtResource("1_td8rk")]
-position = Vector2(250, 81)
-scale = Vector2(7, 7)
+position = Vector2(1333, 501)
+scale = Vector2(20, 20)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="."]
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 166.0
+offset_top = 12.0
+offset_right = 330.0
+offset_bottom = 218.0
+scale = Vector2(5, 5)
+metadata/_edit_use_anchors_ = true
+metadata/_edit_group_ = true
 
 [node name="Head" type="HBoxContainer" parent="VBoxContainer"]
 layout_mode = 2
 
 [node name="Label" type="Label" parent="VBoxContainer/Head"]
-texture_filter = 1
+texture_filter = 3
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_0mfb6")
+theme_override_font_sizes/font_size = 20
 text = "Head"
+horizontal_alignment = 1
 
 [node name="HeadPicker" type="ColorPickerButton" parent="VBoxContainer/Head"]
 custom_minimum_size = Vector2(60, 0)
@@ -31,10 +138,13 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="Label" type="Label" parent="VBoxContainer/Body"]
-texture_filter = 1
+texture_filter = 3
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_0mfb6")
+theme_override_font_sizes/font_size = 20
 text = "Body"
+horizontal_alignment = 1
 
 [node name="BodyPicker" type="ColorPickerButton" parent="VBoxContainer/Body"]
 custom_minimum_size = Vector2(60, 0)
@@ -44,10 +154,13 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="Label" type="Label" parent="VBoxContainer/Scarf"]
-texture_filter = 1
+texture_filter = 3
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_0mfb6")
+theme_override_font_sizes/font_size = 20
 text = "Scarf"
+horizontal_alignment = 1
 
 [node name="ScarfPicker" type="ColorPickerButton" parent="VBoxContainer/Scarf"]
 custom_minimum_size = Vector2(60, 0)
@@ -57,10 +170,13 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="Label" type="Label" parent="VBoxContainer/Eyes"]
-texture_filter = 1
+texture_filter = 3
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_0mfb6")
+theme_override_font_sizes/font_size = 20
 text = "Eyes"
+horizontal_alignment = 1
 
 [node name="EyesPicker" type="ColorPickerButton" parent="VBoxContainer/Eyes"]
 custom_minimum_size = Vector2(60, 0)
@@ -70,22 +186,71 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="Label" type="Label" parent="VBoxContainer/Outline"]
+texture_filter = 3
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_0mfb6")
+theme_override_font_sizes/font_size = 20
 text = "Outline"
+horizontal_alignment = 1
 
 [node name="OutlinePicker" type="ColorPickerButton" parent="VBoxContainer/Outline"]
 custom_minimum_size = Vector2(60, 0)
 layout_mode = 2
 
 [node name="SaveButton" type="Button" parent="VBoxContainer"]
-texture_filter = 1
+texture_filter = 3
 layout_mode = 2
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_0mfb6")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/focus = SubResource("StyleBoxEmpty_0mfb6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_e8jaf")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_umxmq")
+theme_override_styles/normal = SubResource("StyleBoxFlat_t8sbl")
 text = "Save"
 
+[node name="ContinueButton" type="Button" parent="VBoxContainer"]
+texture_filter = 3
+layout_mode = 2
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_0mfb6")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/focus = SubResource("StyleBoxEmpty_6kjo4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jkfus")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_517br")
+theme_override_styles/normal = SubResource("StyleBoxFlat_mgu8u")
+text = "Continue"
+
 [node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2(213, 109)
-zoom = Vector2(2.5, 2.5)
+position = Vector2(960, 540)
+
+[node name="Back" type="Button" parent="."]
+texture_filter = 3
+offset_left = 22.0
+offset_top = 31.0
+offset_right = 122.0
+offset_bottom = 131.0
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_0mfb6")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/focus = SubResource("StyleBoxEmpty_6kjo4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jkfus")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_517br")
+theme_override_styles/normal = SubResource("StyleBoxFlat_mgu8u")
+icon = ExtResource("4_e8jaf")
 
 [connection signal="color_changed" from="VBoxContainer/Head/HeadPicker" to="." method="_on_head_picker_color_changed"]
 [connection signal="color_changed" from="VBoxContainer/Body/BodyPicker" to="." method="_on_body_picker_color_changed"]
@@ -93,3 +258,5 @@ zoom = Vector2(2.5, 2.5)
 [connection signal="color_changed" from="VBoxContainer/Eyes/EyesPicker" to="." method="_on_eyes_picker_color_changed"]
 [connection signal="color_changed" from="VBoxContainer/Outline/OutlinePicker" to="." method="_on_outline_picker_color_changed"]
 [connection signal="pressed" from="VBoxContainer/SaveButton" to="." method="_on_save_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/ContinueButton" to="." method="_on_continue_button_pressed"]
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]

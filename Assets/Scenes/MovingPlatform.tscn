@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://b5g1h60jboiph"]
+[gd_scene load_steps=6 format=3 uid="uid://b5g1h60jboiph"]
 
 [ext_resource type="Texture2D" uid="uid://c7f7p81eqngxi" path="res://Assets/Scenes/Tiles/Lvl 1 tileset/Platform.png" id="1_1itx5"]
 [ext_resource type="Script" uid="uid://b8anio5de6vej" path="res://Assets/Scripts/moving_platform.gd" id="1_nxhtq"]
@@ -9,6 +9,9 @@ _data = {
 "points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -69)
 }
 point_count = 2
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4764i"]
+size = Vector2(48, 73)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nxhtq"]
 size = Vector2(48, 5)
@@ -27,6 +30,12 @@ rotates = false
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="PathFollow2D"]
 remote_path = NodePath("../../AnimatableBody2D")
 
+[node name="CancelAttack" type="Area2D" parent="PathFollow2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PathFollow2D/CancelAttack"]
+position = Vector2(0, -39.5)
+shape = SubResource("RectangleShape2D_4764i")
+
 [node name="AnimatableBody2D" type="AnimatableBody2D" parent="."]
 
 [node name="Sprite2D" type="Sprite2D" parent="AnimatableBody2D"]
@@ -37,3 +46,6 @@ texture = ExtResource("1_1itx5")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatableBody2D"]
 shape = SubResource("RectangleShape2D_nxhtq")
 one_way_collision = true
+
+[connection signal="body_entered" from="PathFollow2D/CancelAttack" to="." method="_on_cancel_attack_body_entered"]
+[connection signal="body_exited" from="PathFollow2D/CancelAttack" to="." method="_on_cancel_attack_body_exited"]

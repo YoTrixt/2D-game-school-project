@@ -1,0 +1,35 @@
+[gd_scene load_steps=3 format=3 uid="uid://dov4vk0ekmigc"]
+
+[ext_resource type="Texture2D" uid="uid://bda0j0tstjopj" path="res://Assets/Scenes/Interface/InterfaceAssets/CounterBG.png" id="1_h8iih"]
+[ext_resource type="Texture2D" uid="uid://pqy0m7upnq32" path="res://Assets/Scenes/Interface/InterfaceAssets/PotatoIcon.png" id="2_mr0my"]
+
+[node name="PotatoCounter" type="NinePatchRect"]
+texture_filter = 1
+offset_right = 100.0
+offset_bottom = 40.0
+texture = ExtResource("1_h8iih")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_left = 56.0
+offset_top = -3.0
+offset_right = 96.0
+offset_bottom = 37.0
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("2_mr0my")
+
+[node name="Label" type="Label" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 10.0
+offset_top = -12.0
+offset_right = 50.0
+offset_bottom = 11.0
+grow_vertical = 2
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1

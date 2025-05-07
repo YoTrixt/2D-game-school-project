@@ -10,11 +10,10 @@ extends Node2D
 }
 @onready var Character := $Player/Character
 
-var save_path := "user://character_customization.ini"
-
 func _ready():
 	PlayerCam.enabled = false
 	GameManager.PlayerBody.set_physics_process(false)
+	GameManager.Customization = self
 	load_customization()
 
 func _on_head_picker_color_changed(color):
@@ -40,7 +39,7 @@ func save_customization():
 	for part in pickers.keys():
 		config_file.set_value("Customization", part, pickers[part].color)
 	
-	var error := config_file.save(save_path)
+	var error := config_file.save(GameManager.save_path)
 	if error != OK:
 		print("Save customization error: ", error)
 	else:
@@ -48,7 +47,7 @@ func save_customization():
 
 func load_customization():
 	var config_file := ConfigFile.new()
-	var error := config_file.load(save_path)
+	var error := config_file.load(GameManager.save_path)
 
 	if error != OK:
 		print("Load customization error: ", error)
@@ -62,3 +61,10 @@ func load_customization():
 		var color: Color = config_file.get_value("Customization", part, Color.WHITE)
 		pickers[part].color = color
 		Character.set_color(part, color)
+
+func _on_continue_button_pressed():
+	get_tree().change_scene_to_file("res://Assets/Scenes/Levels/Level 1.tscn")
+
+
+func _on_back_pressed():
+	get_tree().change_scene_to_file("res://Assets/Scenes/StartMenu.tscn")

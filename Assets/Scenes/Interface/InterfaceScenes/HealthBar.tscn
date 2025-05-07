@@ -1,0 +1,34 @@
+[gd_scene load_steps=4 format=3 uid="uid://c2bw5fcmknwq4"]
+
+[ext_resource type="Texture2D" uid="uid://bkgfaa5b62dve" path="res://Assets/Scenes/Interface/InterfaceAssets/HeartIcon.png" id="1_20qta"]
+[ext_resource type="Texture2D" uid="uid://bda0j0tstjopj" path="res://Assets/Scenes/Interface/InterfaceAssets/CounterBG.png" id="1_orp6j"]
+[ext_resource type="FontFile" uid="uid://hnm1qst32a1t" path="res://Assets/Scenes/Interface/InterfaceAssets/PixelatedEleganceRegular-ovyAA.ttf" id="2_rpjl2"]
+
+[node name="HealthBar" type="NinePatchRect"]
+texture_filter = 1
+offset_right = 100.0
+offset_bottom = 40.0
+texture = ExtResource("1_orp6j")
+
+[node name="Count" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -16.0
+offset_right = 40.0
+offset_bottom = 7.0
+grow_vertical = 2
+scale = Vector2(1.5, 1.5)
+theme_override_fonts/font = ExtResource("2_rpjl2")
+text = "100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Icon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 28.0
+offset_top = -20.0
+offset_right = 128.0
+offset_bottom = 80.0
+texture = ExtResource("1_20qta")
