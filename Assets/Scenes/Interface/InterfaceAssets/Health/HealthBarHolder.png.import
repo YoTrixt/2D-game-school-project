@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bkgfaa5b62dve"
-path="res://.godot/imported/HeartIcon.png-f5cc33a5c2ccdb13e76dfb6cdeb564cf.ctex"
+uid="uid://dba1qohqkyn7n"
+path="res://.godot/imported/HealthBarHolder.png-dc9c44c6e548b9ee453ac21f7992e669.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Scenes/Interface/InterfaceAssets/HeartIcon.png"
-dest_files=["res://.godot/imported/HeartIcon.png-f5cc33a5c2ccdb13e76dfb6cdeb564cf.ctex"]
+source_file="res://Assets/Scenes/Interface/InterfaceAssets/Health/HealthBarHolder.png"
+dest_files=["res://.godot/imported/HealthBarHolder.png-dc9c44c6e548b9ee453ac21f7992e669.ctex"]
 
 [params]
 

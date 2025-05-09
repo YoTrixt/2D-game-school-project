@@ -45,7 +45,7 @@ func _process(_delta):
 		elif GameManager.PlayerBody.velocity.y > 0.0:
 			animation_player.play("Fall")
 	
-	if Input.is_action_just_pressed("LMB") and GameManager.PlayerBody.is_on_floor() and GameManager.AllowAttack:
+	if Input.is_action_just_pressed("Attack") and GameManager.PlayerBody.is_on_floor() and GameManager.AllowAttack:
 		animation_player.play("Attack")
 		IsDealingDamage = true
 		GameManager.PlayerBody.set_physics_process(false)

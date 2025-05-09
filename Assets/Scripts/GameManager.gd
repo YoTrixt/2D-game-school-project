@@ -8,6 +8,9 @@ var PlayerDmg: int
 var IsDealingDamage: bool
 var AllowAttack: bool = true
 
+var PotatoCounter = NinePatchRect
+var PotatoCount = 0
+
 var Character: Node2D
 var Customization: Node2D
 

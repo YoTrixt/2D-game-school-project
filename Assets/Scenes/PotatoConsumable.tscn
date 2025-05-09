@@ -1,0 +1,108 @@
+[gd_scene load_steps=16 format=3 uid="uid://1b7jiftjkbdx"]
+
+[ext_resource type="Script" uid="uid://cfdxr1j4yasjd" path="res://Assets/Scripts/PotatoConsumable.gd" id="1_6sxr3"]
+[ext_resource type="Texture2D" uid="uid://dh3fmiq1puqgw" path="res://Assets/Characters/Consumables/PotatoEaten.png" id="1_yf8p1"]
+[ext_resource type="Texture2D" uid="uid://bw2cdtpu58n47" path="res://Assets/Characters/Consumables/Potato.png" id="2_6sxr3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ujm57"]
+atlas = ExtResource("1_yf8p1")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mrs4i"]
+atlas = ExtResource("1_yf8p1")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nhltv"]
+atlas = ExtResource("1_yf8p1")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0kom1"]
+atlas = ExtResource("1_yf8p1")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cvrbs"]
+atlas = ExtResource("1_yf8p1")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xgolt"]
+atlas = ExtResource("1_yf8p1")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dioy3"]
+atlas = ExtResource("2_6sxr3")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k1dob"]
+atlas = ExtResource("2_6sxr3")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yvahl"]
+atlas = ExtResource("2_6sxr3")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ruqoy"]
+atlas = ExtResource("2_6sxr3")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xytug"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ujm57")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mrs4i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nhltv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0kom1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cvrbs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xgolt")
+}],
+"loop": false,
+"name": &"Eaten",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dioy3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k1dob")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yvahl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ruqoy")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 7.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yf8p1"]
+radius = 20.0
+
+[node name="PotatoConsumable" type="StaticBody2D"]
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_6sxr3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_xytug")
+animation = &"Idle"
+autoplay = "Idle"
+
+[node name="PickUpArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickUpArea"]
+shape = SubResource("CircleShape2D_yf8p1")
+
+[connection signal="body_entered" from="PickUpArea" to="." method="_on_pick_up_area_body_entered"]

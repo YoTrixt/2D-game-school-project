@@ -35,5 +35,5 @@ func _physics_process(delta):
 			velocity.x = direction * PlayerSpeed * SpeedMultiplier
 		else:
 			velocity.x = move_toward(velocity.x, 0, PlayerSpeed * SpeedMultiplier)
-
+	
 	move_and_slide()
