@@ -63,8 +63,9 @@ func load_customization():
 		Character.set_color(part, color)
 
 func _on_continue_button_pressed():
-	get_tree().change_scene_to_file("res://Assets/Scenes/Levels/Level 1.tscn")
-
+	get_tree().change_scene_to_file("res://Assets/Scenes/Levels/Level 0.tscn")
+	TimeCounter.visible = true
+	GameManager.StopWatch.Running = true
 
 func _on_back_pressed():
 	get_tree().change_scene_to_file("res://Assets/Scenes/StartMenu.tscn")

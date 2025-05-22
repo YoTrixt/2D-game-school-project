@@ -1,4 +1,4 @@
-[gd_scene load_steps=42 format=3 uid="uid://bs70u4xqdxj6q"]
+[gd_scene load_steps=43 format=3 uid="uid://bs70u4xqdxj6q"]
 
 [ext_resource type="Script" uid="uid://3hqdf8ydypjm" path="res://Assets/Scripts/Mushroom.gd" id="1_4xpmc"]
 [ext_resource type="Texture2D" uid="uid://on17cbfhgnh6" path="res://Assets/Characters/Enemies/Mushroom/Mushroom-Idle.png" id="2_4tb5l"]
@@ -267,6 +267,9 @@ height = 28.0
 radius = 12.0
 height = 32.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7v233"]
+size = Vector2(194, 44)
+
 [node name="Mushroom" type="CharacterBody2D"]
 script = ExtResource("1_4xpmc")
 MushroomSpeed = 50.0
@@ -276,7 +279,8 @@ texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_tu2q1")
 animation = &"ReceivingDmg"
 autoplay = "Idle"
-frame_progress = 0.316683
+frame = 2
+frame_progress = 0.906145
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, 17)
@@ -291,5 +295,13 @@ autostart = true
 position = Vector2(0, 15)
 shape = SubResource("CapsuleShape2D_7v233")
 
+[node name="ViewRange" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ViewRange"]
+position = Vector2(0, 10)
+shape = SubResource("RectangleShape2D_7v233")
+
 [connection signal="timeout" from="DirectionTimer" to="." method="_on_direction_timer_timeout"]
 [connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
+[connection signal="body_entered" from="ViewRange" to="." method="_on_view_range_body_entered"]
+[connection signal="body_exited" from="ViewRange" to="." method="_on_view_range_body_exited"]

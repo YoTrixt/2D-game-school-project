@@ -1,9 +1,9 @@
 extends Node2D
+#This script is for appearance and animation of the character
 
-#@export var GameManager.PlayerBody : PlayerController
 @export var animation_player : AnimationPlayer
 
-var IsDealingDamage: bool = false
+@onready var IsDealingDamage = GameManager.IsDealingDamage
 @onready var AttackZone: Area2D = get_parent().get_node("AttackZone")
 
 @onready var Head: Sprite2D = $Head
@@ -17,7 +17,6 @@ var sprites: Array[Sprite2D]
 func _ready():
 	sprites = [Head, Body, Scarf, Eyes, Outline]
 	GameManager.Character = self
-	GameManager.IsDealingDamage = IsDealingDamage
 
 var last_direction := 1  # 1 = right, -1 = left
 

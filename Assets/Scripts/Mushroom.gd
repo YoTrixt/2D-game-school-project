@@ -2,7 +2,7 @@ extends CharacterBody2D
 class_name MushroomEnemy
 
 @export var MushroomSpeed = 30.0 
-var IsChasing: bool = true
+var IsChasing: bool = false
 
 var MaxHealth = 70.0
 var MinHealth = 0.0
@@ -10,7 +10,7 @@ var Health = 70.0
 
 var Dead: bool = false
 var ReceivingDmg: bool = false
-var Dmg = 15.0
+var EnemyDamage = 15.0
 var DealingDmg: bool = false
 
 var Dir: Vector2
@@ -80,16 +80,20 @@ func choose(array):
 	return array.front()
 
 
-func _on_hitbox_area_entered():
-	var Dmg = GameManager.PlayerDmg
-	#if area == GameManager.PlayerDamageZone:
-	#	take_damage(Dmg)
+func _on_hitbox_area_entered(area):
+		if area == GameManager.PlayerAttackZone:
+			var Dmg = GameManager.PlayerDmg
+			Health -= Dmg
+			ReceivingDmg = true
+			if Health <= MinHealth:
+				Health = MinHealth
+				Dead = true
+				print(str(self), "health is", Health)
 
-func take_damage(Dmg):
-	Health -= Dmg
-	ReceivingDmg = true
-	if Health <= MinHealth:
-		Health = MinHealth
-		Dead = true
-	print(str(self), "health is", Health)
-		
+func _on_view_range_body_entered(body):
+	if body is PlayerController:
+		IsChasing = true
+
+func _on_view_range_body_exited(body):
+	if body is PlayerController:
+		IsChasing = false

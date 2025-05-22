@@ -1,0 +1,57 @@
+[gd_scene load_steps=9 format=3 uid="uid://533jna5jkitd"]
+
+[ext_resource type="Script" uid="uid://dg73xhsrmr1w7" path="res://Assets/Scripts/PortalBack.gd" id="1_g32ly"]
+[ext_resource type="Texture2D" uid="uid://cn5slgtl1vt3o" path="res://Assets/Scenes/Tiles/Lvl 1 tileset/Portal.png" id="3_8gi3e"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w2qp5"]
+atlas = ExtResource("3_8gi3e")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x0oja"]
+atlas = ExtResource("3_8gi3e")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g32ly"]
+atlas = ExtResource("3_8gi3e")
+region = Rect2(0, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v24hk"]
+atlas = ExtResource("3_8gi3e")
+region = Rect2(48, 48, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8gi3e"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w2qp5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x0oja")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g32ly")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v24hk")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 7.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_w2qp5"]
+radius = 28.2312
+
+[node name="PortalBack" type="Area2D"]
+texture_filter = 1
+script = ExtResource("1_g32ly")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_8gi3e")
+animation = &"Idle"
+autoplay = "Idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_w2qp5")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

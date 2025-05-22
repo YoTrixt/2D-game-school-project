@@ -1,9 +1,37 @@
-[gd_scene format=3 uid="uid://b71m8kj4cpbvi"]
+[gd_scene load_steps=3 format=3 uid="uid://b71m8kj4cpbvi"]
+
+[ext_resource type="PackedScene" uid="uid://dov4vk0ekmigc" path="res://Assets/Scenes/Interface/InterfaceScenes/PotatoCounter.tscn" id="1_g0evi"]
+[ext_resource type="PackedScene" uid="uid://c2bw5fcmknwq4" path="res://Assets/Scenes/Interface/InterfaceScenes/HealthBar.tscn" id="2_0xwg4"]
 
 [node name="Interface" type="Node"]
 
 [node name="Control" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 1920.0
-offset_bottom = 1080.0
+offset_right = 752.0
+offset_bottom = 393.0
+
+[node name="BarHolder" parent="Control" instance=ExtResource("2_0xwg4")]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -385.0
+offset_top = -24.0
+offset_right = 19.0
+offset_bottom = 136.0
+grow_horizontal = 0
+
+[node name="PotatoCounter" parent="Control" instance=ExtResource("1_g0evi")]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -192.0
+offset_top = -98.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 0
+grow_vertical = 0

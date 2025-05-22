@@ -15,8 +15,6 @@ func _process(_delta):
 			$AnimatedSprite2D.play("Dead")
 		"TransDown":
 			$AnimatedSprite2D.play("Trans1")
-		"TransUp":
-			$AnimatedSprite2D.play("Trans2")
 		"Available":
 			$AnimatedSprite2D.play("Idle")
 			if PlayerInArea and Input.is_action_just_pressed("PickUp"):
@@ -35,7 +33,7 @@ func _on_range_body_exited(body):
 
 
 func _on_respawn_timeout():
-	if State == "Not Available":
+	if State == "Not Available" and GameManager.AllowDrop:
 		State = "TransUp"
 		$Transition.start()  # delay before becoming "Available"
 
@@ -43,15 +41,11 @@ func _on_respawn_timeout():
 func _on_transition_timeout():
 	if State == "TransDown":
 		State = "Not Available"
-		$Respawn.start()
-	elif State == "TransUp":
-		State = "Available"
 
 func SpawnPotato():
-	var PotatoInstance = Potato.instantiate()
-	PotatoInstance.global_position = $Marker2D.global_position
-	await get_tree().create_timer(1).timeout
-	get_parent().add_child(PotatoInstance)
-	
-	await get_tree().create_timer(3).timeout
-	$Respawn.start()
+	if GameManager.AllowDrop:
+		var PotatoInstance = Potato.instantiate()
+		PotatoInstance.global_position = $Marker2D.global_position
+		await get_tree().create_timer(1).timeout
+		get_parent().add_child(PotatoInstance)
+		GameManager.AllowDrop = false

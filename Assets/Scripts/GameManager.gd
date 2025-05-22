@@ -4,17 +4,25 @@ extends Node
 
 #PlayerBody helps access the player character easier
 var PlayerBody: CharacterBody2D
-var PlayerDmg: int
-var IsDealingDamage: bool
+var PlayerDmg: float
+var IsDealingDamage: bool = false
 var AllowAttack: bool = true
+
+var PlayerAttackZone = Area2D
 
 var PotatoCounter = NinePatchRect
 var PotatoCount = 0
+var AllowDrop: bool = true
 
 var Character: Node2D
 var Customization: Node2D
 
+var StopWatch: Panel
+
 var save_path := "user://customization.cfg"
+
+func _ready():
+	TimeCounter.visible = false
 
 func load_customization_to(character):
 	var config_file := ConfigFile.new()
@@ -28,11 +36,21 @@ func load_customization_to(character):
 		var color: Color = config_file.get_value("Customization", part, Color.WHITE)
 		character.set_color(part, color)
 
-var CurrentLevel = 1
+var CurrentLevel = 0
 var LevelPath = "res://Assets/Scenes/Levels/"
 
-func NextLevel():
+func next_level():
 	CurrentLevel += 1
 	var FullPath = LevelPath + "Level " + str(CurrentLevel) + ".tscn"
 	get_tree().change_scene_to_file(FullPath)
+	PotatoCount = 0
 	print("Portal succeeded, you have traveled to Level " + str(CurrentLevel))
+
+func previous_level():
+	CurrentLevel -= 1
+	var FullPath = LevelPath + "Level " + str(CurrentLevel) + ".tscn"
+	get_tree().change_scene_to_file(FullPath)
+	print("Portal succeeded, you have traveled to Level " + str(CurrentLevel))
+
+func reload_game():
+	get_tree().paused = true

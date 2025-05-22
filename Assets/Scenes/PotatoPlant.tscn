@@ -1,6 +1,6 @@
-[gd_scene load_steps=25 format=3 uid="uid://camre41pq2yf1"]
+[gd_scene load_steps=20 format=3 uid="uid://camre41pq2yf1"]
 
-[ext_resource type="Script" uid="uid://conswf80wojrd" path="res://PotatoPlant.gd" id="1_q607t"]
+[ext_resource type="Script" uid="uid://conswf80wojrd" path="res://Assets/Scripts/PotatoPlant.gd" id="1_q607t"]
 [ext_resource type="Texture2D" uid="uid://bpsb5cbcokivq" path="res://Assets/Characters/Consumables/PotatoPlantDis.png" id="2_vixq4"]
 [ext_resource type="Texture2D" uid="uid://bl22wfrmdxqhy" path="res://Assets/Characters/Consumables/PotatoPlant.png" id="3_kbkvw"]
 
@@ -60,26 +60,6 @@ region = Rect2(96, 0, 32, 32)
 atlas = ExtResource("2_vixq4")
 region = Rect2(128, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_w0wxe"]
-atlas = ExtResource("2_vixq4")
-region = Rect2(128, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ky5sg"]
-atlas = ExtResource("2_vixq4")
-region = Rect2(96, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fx86r"]
-atlas = ExtResource("2_vixq4")
-region = Rect2(64, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_4gw4v"]
-atlas = ExtResource("2_vixq4")
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_y7fqr"]
-atlas = ExtResource("2_vixq4")
-region = Rect2(0, 0, 32, 32)
-
 [sub_resource type="SpriteFrames" id="SpriteFrames_4gw4v"]
 animations = [{
 "frames": [{
@@ -138,26 +118,6 @@ animations = [{
 "loop": false,
 "name": &"Trans1",
 "speed": 10.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_w0wxe")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ky5sg")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fx86r")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_4gw4v")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_y7fqr")
-}],
-"loop": false,
-"name": &"Trans2",
-"speed": 5.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_y7fqr"]
@@ -178,10 +138,6 @@ autoplay = "Idle"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Range"]
 shape = SubResource("CircleShape2D_y7fqr")
 
-[node name="Respawn" type="Timer" parent="."]
-wait_time = 5.0
-one_shot = true
-
 [node name="Marker2D" type="Marker2D" parent="."]
 
 [node name="Transition" type="Timer" parent="."]
@@ -190,5 +146,4 @@ one_shot = true
 
 [connection signal="body_entered" from="Range" to="." method="_on_range_body_entered"]
 [connection signal="body_exited" from="Range" to="." method="_on_range_body_exited"]
-[connection signal="timeout" from="Respawn" to="." method="_on_respawn_timeout"]
 [connection signal="timeout" from="Transition" to="." method="_on_transition_timeout"]

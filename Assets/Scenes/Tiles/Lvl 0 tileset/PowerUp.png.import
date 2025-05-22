@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dj0h8knkm5x34"
-path="res://.godot/imported/Customization BG.png-a21bb9d772ff94c1da4bf3acfb990c79.ctex"
+uid="uid://c3lj4kpmfu86i"
+path="res://.godot/imported/PowerUp.png-cc0ea39b7fdcc43f7e52141728682a0e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Customization BG.png"
-dest_files=["res://.godot/imported/Customization BG.png-a21bb9d772ff94c1da4bf3acfb990c79.ctex"]
+source_file="res://Assets/Scenes/Tiles/Lvl 0 tileset/PowerUp.png"
+dest_files=["res://.godot/imported/PowerUp.png-cc0ea39b7fdcc43f7e52141728682a0e.ctex"]
 
 [params]
 

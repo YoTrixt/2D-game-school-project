@@ -2,7 +2,7 @@
 
 [ext_resource type="TileSet" uid="uid://dj2wykmr2fh2c" path="res://Assets/Scenes/Tiles/Lvl 2 tileset/tileset_Tiles Lvl2.tres" id="1_ya3p2"]
 [ext_resource type="PackedScene" uid="uid://b010vaq5shj3x" path="res://Assets/Scenes/Player.tscn" id="2_s6mlq"]
-[ext_resource type="PackedScene" uid="uid://clofqeub2tfhd" path="res://Assets/Scenes/portal.tscn" id="3_y82w2"]
+[ext_resource type="PackedScene" uid="uid://clofqeub2tfhd" path="res://Assets/Scenes/PortalNext.tscn" id="3_y82w2"]
 
 [node name="Lvl 2" type="Node2D"]
 

@@ -1,14 +1,15 @@
-[gd_scene load_steps=13 format=3 uid="uid://ber0jg7hgriur"]
+[gd_scene load_steps=14 format=3 uid="uid://ber0jg7hgriur"]
 
 [ext_resource type="Texture2D" uid="uid://cjen2uhyihlap" path="res://Assets/Scenes/Tiles/Clouds/Clouds 1/1.png" id="1_7kioi"]
 [ext_resource type="TileSet" uid="uid://b30n2ql8m3io6" path="res://Assets/Scenes/Tiles/Lvl 1 tileset/tileset_Lvl 1 tileset.tres" id="1_morne"]
 [ext_resource type="Script" uid="uid://b76cb8xopoq3s" path="res://Assets/Scripts/Level.gd" id="1_nskmu"]
 [ext_resource type="Texture2D" uid="uid://c73sp0ymn1a64" path="res://Assets/Scenes/Tiles/Clouds/Clouds 1/2.png" id="2_0s6q5"]
 [ext_resource type="PackedScene" uid="uid://b010vaq5shj3x" path="res://Assets/Scenes/Player.tscn" id="2_7kioi"]
-[ext_resource type="PackedScene" uid="uid://clofqeub2tfhd" path="res://Assets/Scenes/portal.tscn" id="3_0s6q5"]
+[ext_resource type="PackedScene" uid="uid://clofqeub2tfhd" path="res://Assets/Scenes/PortalNext.tscn" id="3_0s6q5"]
 [ext_resource type="PackedScene" uid="uid://b5g1h60jboiph" path="res://Assets/Scenes/MovingPlatform.tscn" id="4_kry63"]
 [ext_resource type="PackedScene" uid="uid://bs70u4xqdxj6q" path="res://Assets/Scenes/Mushroom.tscn" id="7_kry63"]
 [ext_resource type="PackedScene" uid="uid://camre41pq2yf1" path="res://Assets/Scenes/PotatoPlant.tscn" id="8_cy8pl"]
+[ext_resource type="PackedScene" uid="uid://533jna5jkitd" path="res://Assets/Scenes/PortalBack.tscn" id="10_dvsve"]
 
 [sub_resource type="Curve2D" id="Curve2D_0l2c8"]
 resource_local_to_scene = true
@@ -20,7 +21,7 @@ point_count = 2
 [sub_resource type="Curve2D" id="Curve2D_br42k"]
 resource_local_to_scene = true
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -313)
+"points": PackedVector2Array(0, 0, 0, 0, 143, 0, 0, 0, 0, 0, 143, -318)
 }
 point_count = 2
 
@@ -76,3 +77,6 @@ position = Vector2(559, 593)
 
 [node name="PotatoPlant" parent="." instance=ExtResource("8_cy8pl")]
 position = Vector2(824, 663)
+
+[node name="PortalBack" parent="." instance=ExtResource("10_dvsve")]
+position = Vector2(284, 642)
