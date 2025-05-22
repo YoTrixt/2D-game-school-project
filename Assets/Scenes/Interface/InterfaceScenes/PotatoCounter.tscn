@@ -1,8 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://dov4vk0ekmigc"]
+[gd_scene load_steps=4 format=3 uid="uid://cbbh6bhtwv0jb"]
 
 [ext_resource type="Texture2D" uid="uid://bda0j0tstjopj" path="res://Assets/Scenes/Interface/InterfaceAssets/CounterBG.png" id="1_h8iih"]
 [ext_resource type="Texture2D" uid="uid://pqy0m7upnq32" path="res://Assets/Scenes/Interface/InterfaceAssets/PotatoIcon.png" id="2_mr0my"]
-[ext_resource type="Script" uid="uid://bgdjbqofpouvt" path="res://Assets/Scenes/Interface/InterfaceScripts/PotatoCounter.gd" id="2_uqgam"]
+[ext_resource type="Script" path="res://Assets/Scenes/Interface/InterfaceScripts/PotatoCounter.gd" id="2_uqgam"]
 
 [node name="PotatoCounter" type="NinePatchRect"]
 texture_filter = 1

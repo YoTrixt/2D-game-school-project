@@ -51,6 +51,3 @@ func previous_level():
 	var FullPath = LevelPath + "Level " + str(CurrentLevel) + ".tscn"
 	get_tree().change_scene_to_file(FullPath)
 	print("Portal succeeded, you have traveled to Level " + str(CurrentLevel))
-
-func reload_game():
-	get_tree().paused = true
