@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://b5g1h60jboiph"]
 
 [ext_resource type="Texture2D" uid="uid://c7f7p81eqngxi" path="res://Assets/Scenes/Tiles/Lvl 1 tileset/Platform.png" id="1_1itx5"]
-[ext_resource type="Script" uid="uid://b8anio5de6vej" path="res://Assets/Scripts/moving_platform.gd" id="1_nxhtq"]
+[ext_resource type="Script" uid="uid://b8anio5de6vej" path="res://Assets/Scripts/MovingPlatform.gd" id="1_nxhtq"]
 
 [sub_resource type="Curve2D" id="Curve2D_4764i"]
 resource_local_to_scene = true

@@ -1,9 +1,9 @@
 extends Panel
 
 var time: float = 0.0
-var minutes: int = 0
-var seconds: int = 0
-var msec: int = 0
+var minutes: float = 0
+var seconds: float = 0
+var msec: float = 0
 var Running: bool = false
 
 func _ready():
@@ -18,9 +18,6 @@ func _process(delta):
 		$Minutes.text = "%02d:" % minutes
 		$Seconds.text = "%02d." % seconds
 		$MSec.text = "%03d" % msec
-
-func stop():
-	set_process(false)
 
 func get_time_formated() -> String:
 	return "%02d:%02d.%03d" % [minutes, seconds, msec]

@@ -18,7 +18,8 @@ config/icon="res://icon.svg"
 [autoload]
 
 GameManager="*res://Assets/Scripts/GameManager.gd"
-TimeCounter="*res://Assets/Scenes/TimeCounter.tscn"
+TimeCounter="*res://Assets/Scenes/Interface/InterfaceScenes/TimeCounter.tscn"
+Potato_Counter="*res://Assets/Scenes/Interface/InterfaceScenes/PotatoCounter.tscn"
 
 [display]
 

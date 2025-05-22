@@ -66,6 +66,7 @@ func _on_continue_button_pressed():
 	get_tree().change_scene_to_file("res://Assets/Scenes/Levels/Level 0.tscn")
 	TimeCounter.visible = true
 	GameManager.StopWatch.Running = true
+	Potato_Counter.visible = true
 
 func _on_back_pressed():
 	get_tree().change_scene_to_file("res://Assets/Scenes/StartMenu.tscn")

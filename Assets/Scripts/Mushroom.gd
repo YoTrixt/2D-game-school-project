@@ -10,7 +10,7 @@ var Health = 70.0
 
 var Dead: bool = false
 var ReceivingDmg: bool = false
-var EnemyDamage = 15.0
+var EnemyDamage = 20.0
 var DealingDmg: bool = false
 
 var Dir: Vector2
@@ -26,6 +26,8 @@ func _process(delta):
 		velocity.y += gravity * delta
 		velocity.x = 0.0
 	
+	GameManager.ShroomDmg = EnemyDamage
+	GameManager.ShroomAttackZone = $ShroomAttackArea
 	Player = GameManager.PlayerBody
 	
 	move(delta)

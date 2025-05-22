@@ -3,7 +3,6 @@ extends Node2D
 
 @export var animation_player : AnimationPlayer
 
-@onready var IsDealingDamage = GameManager.IsDealingDamage
 @onready var AttackZone: Area2D = get_parent().get_node("AttackZone")
 
 @onready var Head: Sprite2D = $Head
@@ -21,20 +20,24 @@ func _ready():
 var last_direction := 1  # 1 = right, -1 = left
 
 func _process(_delta):
-	var direction = GameManager.PlayerBody.direction
+	if !GameManager.PlayerAlive:
+		animation_player.play("Dead")
+		await get_tree().create_timer(1.2).timeout
+		get_tree().change_scene_to_file("res://Assets/Scenes/DeathScene.tscn")
 	
-	# Update last_direction only when moving
+	var direction = GameManager.PlayerBody.direction
+		
 	if direction != 0:
 		last_direction = direction
-	
+		
 	var flip = last_direction == -1
 	for sprite in sprites:
 		if sprite != null:
 			sprite.flip_h = flip
-			AttackZone.scale.x = -1.0 if flip else 1.0
-			
-	if !IsDealingDamage:
-		if abs(GameManager.PlayerBody.velocity.x) >0.0:
+		AttackZone.scale.x = -1.0 if flip else 1.0
+		
+	if !GameManager.IsDealingDamage:
+		if abs(GameManager.PlayerBody.velocity.x) > 0.0:
 			animation_player.play("Walk")
 		else:
 			animation_player.play("Idle")
@@ -46,9 +49,10 @@ func _process(_delta):
 	
 	if Input.is_action_just_pressed("Attack") and GameManager.PlayerBody.is_on_floor() and GameManager.AllowAttack:
 		animation_player.play("Attack")
-		IsDealingDamage = true
+		GameManager.IsDealingDamage = true
 		GameManager.PlayerBody.set_physics_process(false)
 		$AttackCooldown.start()
+
 
 func set_color(color_name, color):
 	match color_name:
@@ -65,5 +69,5 @@ func set_color(color_name, color):
 
 
 func _on_attack_cooldown_timeout():
-	IsDealingDamage = false
+	GameManager.IsDealingDamage = false
 	GameManager.PlayerBody.set_physics_process(true)

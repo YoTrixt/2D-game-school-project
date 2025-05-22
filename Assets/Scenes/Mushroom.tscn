@@ -1,10 +1,11 @@
-[gd_scene load_steps=43 format=3 uid="uid://bs70u4xqdxj6q"]
+[gd_scene load_steps=55 format=3 uid="uid://bs70u4xqdxj6q"]
 
 [ext_resource type="Script" uid="uid://3hqdf8ydypjm" path="res://Assets/Scripts/Mushroom.gd" id="1_4xpmc"]
 [ext_resource type="Texture2D" uid="uid://on17cbfhgnh6" path="res://Assets/Characters/Enemies/Mushroom/Mushroom-Idle.png" id="2_4tb5l"]
 [ext_resource type="Texture2D" uid="uid://bf5bcy8hn44av" path="res://Assets/Characters/Enemies/Mushroom/Mushroom-Die.png" id="2_7v233"]
 [ext_resource type="Texture2D" uid="uid://cy0nyslyfalt4" path="res://Assets/Characters/Enemies/Mushroom/Mushroom-Run.png" id="3_oyimh"]
 [ext_resource type="Texture2D" uid="uid://cfbfwn3rhewr4" path="res://Assets/Characters/Enemies/Mushroom/Mushroom-Hit.png" id="4_aobry"]
+[ext_resource type="Texture2D" uid="uid://d3clxrl682qh" path="res://Assets/Characters/Enemies/Mushroom/Mushroom-Attack.png" id="6_h7380"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x4haf"]
 atlas = ExtResource("2_7v233")
@@ -138,6 +139,46 @@ region = Rect2(240, 0, 80, 64)
 atlas = ExtResource("4_aobry")
 region = Rect2(320, 0, 80, 64)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_0wqrc"]
+atlas = ExtResource("6_h7380")
+region = Rect2(0, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vp3sa"]
+atlas = ExtResource("6_h7380")
+region = Rect2(80, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2gsvv"]
+atlas = ExtResource("6_h7380")
+region = Rect2(160, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qcped"]
+atlas = ExtResource("6_h7380")
+region = Rect2(240, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a57k0"]
+atlas = ExtResource("6_h7380")
+region = Rect2(320, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1k7e3"]
+atlas = ExtResource("6_h7380")
+region = Rect2(400, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mjy0j"]
+atlas = ExtResource("6_h7380")
+region = Rect2(480, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_me00i"]
+atlas = ExtResource("6_h7380")
+region = Rect2(560, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ji7qn"]
+atlas = ExtResource("6_h7380")
+region = Rect2(640, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bnp1n"]
+atlas = ExtResource("6_h7380")
+region = Rect2(720, 0, 80, 64)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_tu2q1"]
 animations = [{
 "frames": [{
@@ -258,6 +299,41 @@ animations = [{
 "loop": true,
 "name": &"ReceivingDmg",
 "speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0wqrc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vp3sa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2gsvv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qcped")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a57k0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1k7e3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mjy0j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_me00i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ji7qn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bnp1n")
+}],
+"loop": false,
+"name": &"new_animation",
+"speed": 8.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cy3fa"]
@@ -270,6 +346,10 @@ height = 32.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7v233"]
 size = Vector2(194, 44)
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_h7380"]
+radius = 14.0
+height = 60.0
+
 [node name="Mushroom" type="CharacterBody2D"]
 script = ExtResource("1_4xpmc")
 MushroomSpeed = 50.0
@@ -277,10 +357,10 @@ MushroomSpeed = 50.0
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_tu2q1")
-animation = &"ReceivingDmg"
+animation = &"new_animation"
 autoplay = "Idle"
-frame = 2
-frame_progress = 0.906145
+frame = 6
+frame_progress = 0.649691
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, 17)
@@ -300,6 +380,13 @@ shape = SubResource("CapsuleShape2D_7v233")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ViewRange"]
 position = Vector2(0, 10)
 shape = SubResource("RectangleShape2D_7v233")
+
+[node name="ShroomAttackArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ShroomAttackArea"]
+position = Vector2(0, 15)
+rotation = 1.5363
+shape = SubResource("CapsuleShape2D_h7380")
 
 [connection signal="timeout" from="DirectionTimer" to="." method="_on_direction_timer_timeout"]
 [connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]

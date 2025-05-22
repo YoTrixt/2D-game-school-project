@@ -4,11 +4,15 @@ extends Node
 
 #PlayerBody helps access the player character easier
 var PlayerBody: CharacterBody2D
+var PlayerAlive: bool = true
 var PlayerDmg: float
 var IsDealingDamage: bool = false
 var AllowAttack: bool = true
 
 var PlayerAttackZone = Area2D
+
+var ShroomAttackZone: Area2D
+var ShroomDmg: float
 
 var PotatoCounter = NinePatchRect
 var PotatoCount = 0
@@ -18,11 +22,13 @@ var Character: Node2D
 var Customization: Node2D
 
 var StopWatch: Panel
+var EndGame: bool = false
 
 var save_path := "user://customization.cfg"
 
 func _ready():
 	TimeCounter.visible = false
+	Potato_Counter.visible = false
 
 func load_customization_to(character):
 	var config_file := ConfigFile.new()
@@ -43,7 +49,6 @@ func next_level():
 	CurrentLevel += 1
 	var FullPath = LevelPath + "Level " + str(CurrentLevel) + ".tscn"
 	get_tree().change_scene_to_file(FullPath)
-	PotatoCount = 0
 	print("Portal succeeded, you have traveled to Level " + str(CurrentLevel))
 
 func previous_level():

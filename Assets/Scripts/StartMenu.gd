@@ -1,4 +1,4 @@
-extends Control
+extends Control 
 
 func _on_play_pressed():
 	get_tree().change_scene_to_file("res://Assets/Scenes/Customization.tscn")
