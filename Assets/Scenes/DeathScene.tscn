@@ -10,6 +10,7 @@ offset_bottom = 1080.0
 
 [node name="ColorRect" type="ColorRect" parent="Control"]
 texture_filter = 1
+layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
 size_flags_horizontal = 4

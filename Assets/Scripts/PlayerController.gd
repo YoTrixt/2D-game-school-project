@@ -37,6 +37,8 @@ func toggle_attack_collision():
 	AttackZoneCollision.disabled = true
 
 func _physics_process(delta):
+	
+	GameManager.PlayerHitbox = $Hitbox
 	#Gravity
 	if not is_on_floor():
 		velocity += get_gravity() * delta

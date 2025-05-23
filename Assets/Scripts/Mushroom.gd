@@ -10,11 +10,11 @@ var Health = 70.0
 
 var Dead: bool = false
 var ReceivingDmg: bool = false
-var EnemyDamage = 20.0
+var EnemyDamage = 15.0
 var DealingDmg: bool = false
 
 var Dir: Vector2
-var KnockbackForce = -100.0
+var KnockbackForce = -20.0
 var IsWandering: bool = true
 const gravity = 900.0
 
@@ -66,6 +66,8 @@ func handle_animation():
 		AnimatedSprite.play("Dying")
 		await get_tree().create_timer(1.0).timeout
 		handle_death()
+	elif !Dead and DealingDmg:
+		AnimatedSprite.play("Attack")
 
 func handle_death():
 	self.queue_free()
@@ -81,21 +83,24 @@ func choose(array):
 	array.shuffle()
 	return array.front()
 
-
 func _on_hitbox_area_entered(area):
 		if area == GameManager.PlayerAttackZone:
 			var Dmg = GameManager.PlayerDmg
 			Health -= Dmg
 			ReceivingDmg = true
+			start_chase()
 			if Health <= MinHealth:
 				Health = MinHealth
 				Dead = true
 				print(str(self), "health is", Health)
 
-func _on_view_range_body_entered(body):
-	if body is PlayerController:
-		IsChasing = true
+func _on_shroom_attack_area_area_entered(area):
+	if area == GameManager.PlayerHitbox:
+		DealingDmg = true
+		await get_tree().create_timer(1.25).timeout
+		DealingDmg = false
 
-func _on_view_range_body_exited(body):
-	if body is PlayerController:
-		IsChasing = false
+func start_chase():
+			IsChasing = true
+			await get_tree().create_timer(5.0).timeout
+			IsChasing = false

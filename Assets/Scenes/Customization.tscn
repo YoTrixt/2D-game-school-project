@@ -108,14 +108,14 @@ offset_bottom = 1722.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_0mfb6")
 
 [node name="Player" parent="." instance=ExtResource("1_td8rk")]
-position = Vector2(1333, 501)
+position = Vector2(1362, 638)
 scale = Vector2(20, 20)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="."]
-offset_left = 166.0
-offset_top = 12.0
-offset_right = 330.0
-offset_bottom = 218.0
+offset_left = 160.0
+offset_top = 152.0
+offset_right = 324.0
+offset_bottom = 358.0
 scale = Vector2(5, 5)
 metadata/_edit_use_anchors_ = true
 metadata/_edit_group_ = true
@@ -232,10 +232,10 @@ position = Vector2(960, 540)
 
 [node name="Back" type="Button" parent="."]
 texture_filter = 3
-offset_left = 22.0
-offset_top = 31.0
-offset_right = 122.0
-offset_bottom = 131.0
+offset_left = 52.0
+offset_top = 62.0
+offset_right = 158.0
+offset_bottom = 168.0
 theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_colors/font_color = Color(0, 0, 0, 1)

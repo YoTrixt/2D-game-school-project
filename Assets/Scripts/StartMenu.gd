@@ -5,8 +5,7 @@ func _on_play_pressed():
 
 
 func _on_options_pressed():
-#	get_tree().change_scene_to_file()
-	pass
+	get_tree().change_scene_to_file("res://Assets/Scenes/InformationTab.tscn")
 
 
 func _on_exit_pressed():

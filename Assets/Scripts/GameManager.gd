@@ -8,6 +8,7 @@ var PlayerAlive: bool = true
 var PlayerDmg: float
 var IsDealingDamage: bool = false
 var AllowAttack: bool = true
+var PlayerHitbox: Area2D
 
 var PlayerAttackZone = Area2D
 
@@ -24,11 +25,16 @@ var Customization: Node2D
 var StopWatch: Panel
 var EndGame: bool = false
 
+var MasterVolume: float
 var save_path := "user://customization.cfg"
 
 func _ready():
 	TimeCounter.visible = false
 	Potato_Counter.visible = false
+
+func _process(_float):
+	if Input.is_action_just_pressed("Quit"):
+		get_tree().quit()
 
 func load_customization_to(character):
 	var config_file := ConfigFile.new()

@@ -1,0 +1,240 @@
+[gd_scene load_steps=12 format=3 uid="uid://m6b6qgbf7q5a"]
+
+[ext_resource type="Script" uid="uid://clpn54yi6jf5e" path="res://Assets/Scripts/InformationTab.gd" id="1_f6a4l"]
+[ext_resource type="FontFile" uid="uid://bjr6irn0pax7f" path="res://GrapeSoda.ttf" id="2_mw3km"]
+[ext_resource type="Texture2D" uid="uid://ba2vrrgrh43go" path="res://BackArrow.png" id="3_70bxo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jxuvx"]
+bg_color = Color(0.4, 0.698039, 0.698039, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f6a4l"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_70bxo"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cny44"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cny44"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vt834"]
+bg_color = Color(0.65834, 0.65834, 0.65834, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_size = 10
+shadow_offset = Vector2(5, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jkgnb"]
+bg_color = Color(0.473976, 0.473976, 0.473976, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_size = 10
+shadow_offset = Vector2(5, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gl70f"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_size = 10
+shadow_offset = Vector2(5, 5)
+
+[node name="InformationTab" type="Node2D"]
+script = ExtResource("1_f6a4l")
+
+[node name="Panel" type="Panel" parent="."]
+offset_right = 1920.0
+offset_bottom = 1080.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_jxuvx")
+
+[node name="TabContainer" type="TabContainer" parent="Panel"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -588.0
+offset_top = -301.0
+offset_right = 588.0
+offset_bottom = 301.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_colors/font_unselected_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hovered_color = Color(1, 1, 1, 1)
+theme_override_colors/drop_mark_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+tab_alignment = 1
+current_tab = 0
+
+[node name="Overview" type="TabBar" parent="Panel/TabContainer"]
+texture_filter = 1
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+metadata/_tab_index = 0
+
+[node name="Label" type="Label" parent="Panel/TabContainer/Overview"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 1176.0
+offset_bottom = 563.0
+theme_override_font_sizes/font_size = 30
+text = "Hello and Welcome to Slime Exploits!
+
+
+This game focuses on relaxed speedrunning. The Main goal of this game is to complete
+all the levels and reach the ending.
+In your journey you will meet monsters who are going to try and unalive you!
+Thus, you need to be thoroughly prepared to give it your all in order to survive.
+You will be playing as a humanoid creature who goes around collecting potatoes
+in order to unlock new levels and upgrade yourself.
+
+Collect potatoes by either defeating your enemies or interacting with plants
+and open the portal to the next dimension. "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Controls" type="TabBar" parent="Panel/TabContainer"]
+visible = false
+texture_filter = 1
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+metadata/_tab_index = 1
+
+[node name="Label" type="Label" parent="Panel/TabContainer/Controls"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 1176.0
+offset_bottom = 563.0
+theme_override_font_sizes/font_size = 30
+text = "Left: A or Left Arrow
+
+Right: D or Right Arrow
+
+Jump: Spacebar or W or Up Arrow
+
+Interact: F
+
+Attack: E
+
+Quit: ESC"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Settings" type="TabBar" parent="Panel/TabContainer"]
+visible = false
+texture_filter = 1
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+metadata/_tab_index = 2
+
+[node name="MasterVolume" type="Label" parent="Panel/TabContainer/Settings"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -174.0
+offset_top = -98.5
+offset_right = 175.0
+offset_bottom = -19.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 70
+text = "Master Volume"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MasterVolumeBar" type="HScrollBar" parent="Panel/TabContainer/Settings"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -192.0
+offset_top = 5.5
+offset_right = 192.0
+offset_bottom = 55.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/scroll = SubResource("StyleBoxFlat_f6a4l")
+theme_override_styles/grabber_highlight = SubResource("StyleBoxFlat_70bxo")
+theme_override_styles/grabber_pressed = SubResource("StyleBoxFlat_cny44")
+value = 50.0
+rounded = true
+
+[node name="Percentage" type="Label" parent="Panel/TabContainer/Settings"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -272.0
+offset_top = 65.5
+offset_right = 272.0
+offset_bottom = 116.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 50
+text = "50.0%"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(960, 541)
+zoom = Vector2(1.5, 1.5)
+
+[node name="Back" type="Button" parent="."]
+texture_filter = 3
+offset_left = 343.0
+offset_top = 197.0
+offset_right = 449.0
+offset_bottom = 303.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_mw3km")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/focus = SubResource("StyleBoxEmpty_cny44")
+theme_override_styles/hover = SubResource("StyleBoxFlat_vt834")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jkgnb")
+theme_override_styles/normal = SubResource("StyleBoxFlat_gl70f")
+icon = ExtResource("3_70bxo")
+
+[connection signal="scrolling" from="Panel/TabContainer/Settings/MasterVolumeBar" to="." method="_on_master_volume_bar_scrolling"]
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]
