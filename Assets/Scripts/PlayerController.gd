@@ -12,7 +12,7 @@ var SpeedMultiplier = 30.0
 var JumpMultiplier = -30.0
 var direction = 0
 
-var Health = 100
+@onready var Health = GameManager.PlayerHP
 var MaxHealth = 100
 var MinHealth = 0
 var CanReceiveDmg: bool = true
@@ -37,7 +37,6 @@ func toggle_attack_collision():
 	AttackZoneCollision.disabled = true
 
 func _physics_process(delta):
-	
 	GameManager.PlayerHitbox = $Hitbox
 	#Gravity
 	if not is_on_floor():
@@ -77,7 +76,6 @@ func take_damage(Damage):
 	if Damage != 0:
 		if Health > 0:
 			Health -= Damage
-			print(Health)
 			if Health <= MinHealth:
 				Health = 0
 				Dead = true

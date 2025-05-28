@@ -13,6 +13,8 @@ var ReceivingDmg: bool = false
 var EnemyDamage = 15.0
 var DealingDmg: bool = false
 
+@onready var Potato = preload("res://Assets/Scenes/PotatoConsumable.tscn")
+
 var Dir: Vector2
 var KnockbackForce = -20.0
 var IsWandering: bool = true
@@ -85,14 +87,14 @@ func choose(array):
 
 func _on_hitbox_area_entered(area):
 		if area == GameManager.PlayerAttackZone:
-			var Dmg = GameManager.PlayerDmg
+			var Dmg = GameManager.PlayerDmg * GameManager.PlayerDmgMultiplier
 			Health -= Dmg
 			ReceivingDmg = true
 			start_chase()
 			if Health <= MinHealth:
 				Health = MinHealth
 				Dead = true
-				print(str(self), "health is", Health)
+				SpawnPotato()
 
 func _on_shroom_attack_area_area_entered(area):
 	if area == GameManager.PlayerHitbox:
@@ -104,3 +106,9 @@ func start_chase():
 			IsChasing = true
 			await get_tree().create_timer(5.0).timeout
 			IsChasing = false
+
+func SpawnPotato():
+		var PotatoInstance = Potato.instantiate()
+		PotatoInstance.global_position = $Marker2D.global_position
+		await get_tree().create_timer(1).timeout
+		get_parent().add_child(PotatoInstance)

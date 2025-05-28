@@ -13,7 +13,7 @@ func _ready():
 		$CheckTimer.start()
 
 func check_availability():
-	if not IsAvailable and GameManager.PotatoCount == Requirement:
+	if !IsAvailable and GameManager.PotatoCount >= Requirement:
 		open()
 
 func open():
@@ -23,7 +23,7 @@ func open():
 	$AnimatedSprite2D.play("Idle")
 
 func close():
-	if Requirement < GameManager.PotatoCount:
+	if Requirement > GameManager.PotatoCount:
 		IsAvailable = false
 
 func _on_body_entered(body):

@@ -10,11 +10,12 @@ extends Node2D
 @onready var Scarf: Sprite2D = $Scarf
 @onready var Eyes: Sprite2D = $Eyes
 @onready var Outline: Sprite2D = $Outline
+@onready var Extra: Sprite2D = $Extra
 
 var sprites: Array[Sprite2D]
 
 func _ready():
-	sprites = [Head, Body, Scarf, Eyes, Outline]
+	sprites = [Head, Body, Scarf, Eyes, Outline, Extra]
 	GameManager.Character = self
 
 var last_direction := 1  # 1 = right, -1 = left

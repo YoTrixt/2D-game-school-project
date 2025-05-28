@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://cua5hoy6kbcgr"]
+
+[ext_resource type="Script" uid="uid://ch0t6rfbiqfns" path="res://Assets/Scripts/PowerShack.gd" id="1_2ijks"]
+[ext_resource type="Texture2D" uid="uid://c3lj4kpmfu86i" path="res://Assets/Scenes/Tiles/Lvl 0 tileset/PowerUp.png" id="2_yj4hb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dhfi7"]
+size = Vector2(48, 58)
+
+[node name="PowerShack" type="Area2D"]
+script = ExtResource("1_2ijks")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("2_yj4hb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_dhfi7")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

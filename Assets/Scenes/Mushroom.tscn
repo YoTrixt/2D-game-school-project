@@ -376,6 +376,9 @@ shape = SubResource("CapsuleShape2D_7v233")
 position = Vector2(0, 15)
 shape = SubResource("CapsuleShape2D_h7380")
 
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(0, 17)
+
 [connection signal="timeout" from="DirectionTimer" to="." method="_on_direction_timer_timeout"]
 [connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
 [connection signal="area_entered" from="ShroomAttackArea" to="." method="_on_shroom_attack_area_area_entered"]

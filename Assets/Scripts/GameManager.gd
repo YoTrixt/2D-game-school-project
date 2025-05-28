@@ -5,10 +5,12 @@ extends Node
 #PlayerBody helps access the player character easier
 var PlayerBody: CharacterBody2D
 var PlayerAlive: bool = true
+var PlayerHP = 100
 var PlayerDmg: float
 var IsDealingDamage: bool = false
 var AllowAttack: bool = true
 var PlayerHitbox: Area2D
+var PlayerDmgMultiplier: float = 1.00
 
 var PlayerAttackZone = Area2D
 
@@ -18,6 +20,7 @@ var ShroomDmg: float
 var PotatoCounter = NinePatchRect
 var PotatoCount = 0
 var AllowDrop: bool = true
+var PlantStates := {}
 
 var Character: Node2D
 var Customization: Node2D
@@ -35,6 +38,9 @@ func _ready():
 func _process(_float):
 	if Input.is_action_just_pressed("Quit"):
 		get_tree().quit()
+	if Input.is_action_just_pressed("Info"):
+		print("Current Level: ", CurrentLevel)
+		print("Current HP: ", PlayerBody.Health)
 
 func load_customization_to(character):
 	var config_file := ConfigFile.new()
@@ -54,11 +60,13 @@ var LevelPath = "res://Assets/Scenes/Levels/"
 func next_level():
 	CurrentLevel += 1
 	var FullPath = LevelPath + "Level " + str(CurrentLevel) + ".tscn"
+	PlayerHP = PlayerBody.Health
 	get_tree().change_scene_to_file(FullPath)
 	print("Portal succeeded, you have traveled to Level " + str(CurrentLevel))
 
 func previous_level():
 	CurrentLevel -= 1
 	var FullPath = LevelPath + "Level " + str(CurrentLevel) + ".tscn"
+	PlayerHP = PlayerBody.Health
 	get_tree().change_scene_to_file(FullPath)
 	print("Portal succeeded, you have traveled to Level " + str(CurrentLevel))
