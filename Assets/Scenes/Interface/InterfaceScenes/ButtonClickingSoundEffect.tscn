@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://bcp4w0dit0a55"]
+
+[ext_resource type="AudioStream" uid="uid://bhbf3j4li5olh" path="res://Assets/Sounds/button-click-289742.mp3" id="1_rc41v"]
+[ext_resource type="Script" uid="uid://chb52hopfa4ad" path="res://Assets/Scenes/Interface/InterfaceScripts/ButtonClickingSoundEffect.gd" id="2_o7tq4"]
+
+[node name="ButtonSound" type="AudioStreamPlayer2D"]
+stream = ExtResource("1_rc41v")
+script = ExtResource("2_o7tq4")

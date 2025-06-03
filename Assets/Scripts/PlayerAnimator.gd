@@ -24,7 +24,7 @@ func _process(_delta):
 	if !GameManager.PlayerAlive:
 		animation_player.play("Dead")
 		DyingSoundEffect.play()
-		await get_tree().create_timer(1.2).timeout
+		await get_tree().create_timer(5).timeout
 		get_tree().change_scene_to_file("res://Assets/Scenes/DeathScene.tscn")
 	
 	var direction = GameManager.PlayerBody.direction

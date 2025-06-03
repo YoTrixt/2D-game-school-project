@@ -87,16 +87,14 @@ theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
 theme_override_colors/font_unselected_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hovered_color = Color(1, 1, 1, 1)
 theme_override_colors/drop_mark_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 32
 tab_alignment = 1
-current_tab = 1
+current_tab = 2
 
 [node name="Overview" type="TabBar" parent="Panel/TabContainer"]
 visible = false
 texture_filter = 1
 layout_mode = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 30
 metadata/_tab_index = 0
 
 [node name="Label" type="Label" parent="Panel/TabContainer/Overview"]
@@ -104,7 +102,7 @@ texture_filter = 1
 layout_mode = 0
 offset_right = 1176.0
 offset_bottom = 563.0
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 32
 text = "Hello and Welcome to Slime Exploits!
 
 
@@ -121,10 +119,11 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Controls" type="TabBar" parent="Panel/TabContainer"]
+visible = false
 texture_filter = 1
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 32
 metadata/_tab_index = 1
 
 [node name="Label" type="Label" parent="Panel/TabContainer/Controls"]
@@ -132,7 +131,7 @@ texture_filter = 1
 layout_mode = 0
 offset_right = 1176.0
 offset_bottom = 563.0
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 32
 text = "Left: A or Left Arrow
 
 Right: D or Right Arrow
@@ -149,11 +148,10 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Settings" type="TabBar" parent="Panel/TabContainer"]
-visible = false
 texture_filter = 1
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 32
 metadata/_tab_index = 2
 
 [node name="MasterVolume" type="Label" parent="Panel/TabContainer/Settings"]
@@ -170,7 +168,7 @@ offset_right = 175.0
 offset_bottom = -19.5
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 70
+theme_override_font_sizes/font_size = 64
 text = "Master Volume"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -208,7 +206,7 @@ offset_right = 272.0
 offset_bottom = 116.5
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 50
+theme_override_font_sizes/font_size = 48
 text = "100%"
 horizontal_alignment = 1
 vertical_alignment = 1

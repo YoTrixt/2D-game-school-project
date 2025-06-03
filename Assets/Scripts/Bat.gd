@@ -1,0 +1,106 @@
+extends CharacterBody2D
+class_name BatEnemy
+
+var Speed = 30.0 
+var IsChasing: bool 
+
+var MaxHealth = 15.0
+var MinHealth = 0.0
+var Health = 15.0
+
+var Dead: bool = false
+var EnemyDamage = 5.0
+var DealingDmg: bool = false
+
+@onready var Potato = preload("res://Assets/Scenes/PotatoConsumable.tscn")
+
+var Dir: Vector2
+
+var Player: CharacterBody2D
+var PlayerInArea = false
+
+func _ready():
+	var linear = GameManager.MasterVolume / 100.0
+	var db = -80.0 if linear == 0 else 20.0 * log(linear) / log(10)
+	
+	var AttackSound = $EnemyAttackingSound
+	AttackSound.stream = preload("res://Assets/Sounds/slash-21834.mp3")
+	AttackSound.volume_db = db + 15
+
+func _process(delta):
+	GameManager.BatDmg = EnemyDamage
+	GameManager.BatAttackZone = $BatAttackArea
+	
+	if GameManager.PlayerAlive:
+		IsChasing = true
+	else:
+		IsChasing = false
+	
+	move(delta)
+	handle_animations()
+	
+
+func move(delta):
+	if !Dead:
+		if !IsChasing:
+			velocity += Dir * Speed * delta
+		elif IsChasing:
+			Player = GameManager.PlayerBody
+			velocity = position.direction_to(Player.position) * Speed
+			Dir.x = abs(velocity.x) / velocity.x
+	elif Dead:
+		velocity.x = 0.0
+	
+	move_and_slide()
+
+func _on_direction_timer_timeout():
+	$DirectionTimer.wait_time = choose([1.0, 1.5, 2.0])
+	if !IsChasing:
+		Dir = choose([Vector2.RIGHT, Vector2.UP, Vector2.LEFT, Vector2.DOWN])
+		print(Dir)
+
+func choose(array):
+	array.shuffle()
+	return array.front()
+
+func handle_animations():
+	var AnimSprite = $AnimatedSprite2D
+	if !Dead and !DealingDmg:
+		AnimSprite.play("Idle")
+		if Dir.x == -1:
+			AnimSprite.flip_h = false
+		elif Dir.x == 1:
+			AnimSprite.flip_h = true
+	elif Dead:
+		AnimSprite.play("Die")
+		await get_tree().create_timer(1).timeout
+		handle_death()
+	elif !Dead and DealingDmg:
+		AnimSprite.play("Attack")
+
+func handle_death():
+	DyingSoundEffect.play()
+	await get_tree().create_timer(1).timeout
+	self.queue_free()
+
+func _on_hitbox_area_entered(area):
+	if area == GameManager.PlayerAttackZone:
+		var Dmg = GameManager.PlayerDmg * GameManager.PlayerDmgMultiplier
+		Health -= Dmg
+		if Health <= MinHealth:
+			Health = MinHealth
+			Dead = true
+			SpawnPotato()
+
+func _on_bat_attack_area_area_entered(area):
+		if area == GameManager.PlayerHitbox:
+			DealingDmg = true
+			$EnemyAttackingSound.play()
+			await get_tree().create_timer(1.25).timeout
+			DealingDmg = false
+
+func SpawnPotato():
+		var PotatoInstance = Potato.instantiate()
+		PotatoInstance.global_position = $Marker2D.global_position
+		await get_tree().create_timer(1).timeout
+		get_parent().add_child(PotatoInstance)

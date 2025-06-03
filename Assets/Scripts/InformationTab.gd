@@ -15,4 +15,5 @@ func _on_master_volume_bar_scrolling():
 
 
 func _on_back_pressed():
+	ButtonSound.play()
 	get_tree().change_scene_to_file("res://Assets/Scenes/StartMenu.tscn")

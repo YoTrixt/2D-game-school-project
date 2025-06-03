@@ -23,6 +23,7 @@ Potato_Counter="*res://Assets/Scenes/Interface/InterfaceScenes/PotatoCounter.tsc
 Health_Counter="*res://Assets/Scenes/Interface/InterfaceScenes/HealthCounter.tscn"
 BgMusic="*res://Assets/Sounds/BGMusic.tscn"
 DyingSoundEffect="*res://Assets/Sounds/DeathSound.tscn"
+ButtonSound="*res://Assets/Scenes/Interface/InterfaceScenes/ButtonClickingSoundEffect.tscn"
 
 [display]
 

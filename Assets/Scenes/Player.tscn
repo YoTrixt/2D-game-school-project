@@ -641,6 +641,7 @@ height = 26.0
 
 [node name="Player" type="CharacterBody2D"]
 z_index = 10
+platform_on_leave = 2
 script = ExtResource("1_jqe1p")
 
 [node name="Camera2D" type="Camera2D" parent="."]

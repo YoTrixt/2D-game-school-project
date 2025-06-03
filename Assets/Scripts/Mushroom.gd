@@ -1,7 +1,7 @@
 extends CharacterBody2D
 class_name MushroomEnemy
 
-@export var MushroomSpeed = 30.0 
+var MushroomSpeed = 30.0 
 var IsChasing: bool = false
 
 var MaxHealth = 70.0
@@ -17,8 +17,7 @@ var DealingDmg: bool = false
 
 var Dir: Vector2
 var KnockbackForce = -20.0
-var IsWandering: bool = true
-const gravity = 900.0
+const Gravity = 900.0
 var CanGetHit: bool = true
 
 var Player: CharacterBody2D
@@ -36,7 +35,7 @@ func _ready():
 
 func _process(delta):
 	if !is_on_floor():
-		velocity.y += gravity * delta
+		velocity.y += Gravity * delta
 		velocity.x = 0.0
 	
 	GameManager.ShroomDmg = EnemyDamage
@@ -58,7 +57,6 @@ func move(delta):
 		elif ReceivingDmg:
 			var KnockbackDir = position.direction_to(Player.position) * KnockbackForce
 			velocity.x = KnockbackDir.x
-		IsWandering = true
 	elif Dead:
 		velocity.x = 0.0
 
@@ -74,8 +72,7 @@ func handle_animation():
 		AnimatedSprite.play("ReceivingDmg")
 		await get_tree().create_timer(0.625).timeout
 		ReceivingDmg = false
-	elif Dead and IsWandering:
-		IsWandering = false
+	elif Dead:
 		AnimatedSprite.play("Dying")
 		await get_tree().create_timer(1.0).timeout
 		handle_death()
@@ -86,7 +83,6 @@ func handle_death():
 	DyingSoundEffect.play()
 	await get_tree().create_timer(1.125).timeout
 	self.queue_free()
-	#create loot drop
 
 func _on_direction_timer_timeout():
 	$DirectionTimer.wait_time = choose([1.5,2,2.5])
@@ -102,7 +98,7 @@ func _on_hitbox_area_entered(area):
 		if area == GameManager.PlayerAttackZone and CanGetHit:
 			var Dmg = GameManager.PlayerDmg * GameManager.PlayerDmgMultiplier
 			Health -= Dmg
-			getting_hit_cooldown()
+			getting_hit_cooldown(1.0)
 			ReceivingDmg = true
 			start_chase()
 			if Health <= MinHealth:
@@ -122,9 +118,9 @@ func start_chase():
 			await get_tree().create_timer(5.0).timeout
 			IsChasing = false
 
-func getting_hit_cooldown():
+func getting_hit_cooldown(wait_time):
 	CanGetHit = false
-	await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(wait_time).timeout
 	CanGetHit = true
 
 func SpawnPotato():

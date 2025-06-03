@@ -18,6 +18,9 @@ var PlayerAttackZone = Area2D
 var ShroomAttackZone: Area2D
 var ShroomDmg: float
 
+var BatAttackZone: Area2D
+var BatDmg: float
+
 var PotatoCounter = NinePatchRect
 var PotatoCount = 0
 var AllowDrop: bool = true

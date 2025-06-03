@@ -76,6 +76,8 @@ func check_hitbox():
 		var Hitbox = HitboxAreas.front()
 		if Hitbox.get_parent() is MushroomEnemy:
 			Damage = GameManager.ShroomDmg
+		elif Hitbox.get_parent() is BatEnemy:
+			Damage = GameManager.BatDmg
 	
 	if CanReceiveDmg:
 		take_damage(Damage)

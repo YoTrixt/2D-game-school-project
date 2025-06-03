@@ -32,6 +32,7 @@ func _on_outline_picker_color_changed(color):
 	Character.set_color("Outline", color)
 
 func _on_save_button_pressed():
+	ButtonSound.play()
 	save_customization()
 
 func save_customization():
@@ -63,6 +64,7 @@ func load_customization():
 		Character.set_color(part, color)
 
 func _on_continue_button_pressed():
+	ButtonSound.play()
 	get_tree().change_scene_to_file("res://Assets/Scenes/Levels/Level 0.tscn")
 	TimeCounter.visible = true
 	GameManager.StopWatch.Running = true
@@ -78,7 +80,8 @@ func _on_continue_button_pressed():
 	BgMusic.stream.loop = true
 	var DeathSound = DyingSoundEffect
 	DeathSound.stream = preload("res://Assets/Sounds/roblox-death-sound-effect.mp3")
-	DeathSound.volume_db = db + 40
+	DeathSound.volume_db = db + 30
 
 func _on_back_pressed():
+	ButtonSound.play()
 	get_tree().change_scene_to_file("res://Assets/Scenes/StartMenu.tscn")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://ctonpq2qlmxbp"]
+[gd_scene load_steps=10 format=3 uid="uid://ctonpq2qlmxbp"]
 
 [ext_resource type="Script" uid="uid://b76cb8xopoq3s" path="res://Assets/Scripts/Level.gd" id="1_y82w2"]
 [ext_resource type="TileSet" uid="uid://dj2wykmr2fh2c" path="res://Assets/Scenes/Tiles/Lvl 2 tileset/tileset_Tiles Lvl2.tres" id="1_ya3p2"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dunxpcps8i6pi" path="res://Assets/Scenes/PortalNext.tscn" id="5_n1u31"]
 [ext_resource type="PackedScene" uid="uid://b5g1h60jboiph" path="res://Assets/Scenes/MovingPlatform.tscn" id="6_lo5a7"]
 [ext_resource type="PackedScene" uid="uid://camre41pq2yf1" path="res://Assets/Scenes/PotatoPlant.tscn" id="7_2r6vl"]
+[ext_resource type="PackedScene" uid="uid://bvkedt41aawsq" path="res://Assets/Scenes/Bat.tscn" id="8_cfcr7"]
 
 [sub_resource type="Curve2D" id="Curve2D_2r6vl"]
 resource_local_to_scene = true
@@ -58,3 +59,21 @@ position = Vector2(2594, 1141)
 position = Vector2(2722, 599)
 curve = SubResource("Curve2D_2r6vl")
 PathTime = 0.5
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="BatLimiter" type="StaticBody2D" parent="Enemies"]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Enemies/BatLimiter"]
+polygon = PackedVector2Array(149, 452, 146, 393, 80, 393, 79, 62, 3744, 50, 3747, 430, 3673, 432, 159, 453, 119, 561, 3146, 548, 3911, 626, 3974, 315, 3877, -127, 51, -68, 17, 133, 28, 505, 154, 454)
+
+[node name="Bat" parent="Enemies" instance=ExtResource("8_cfcr7")]
+position = Vector2(475, 282)
+
+[node name="Bat2" parent="Enemies" instance=ExtResource("8_cfcr7")]
+position = Vector2(1496, 100)
+
+[node name="Bat3" parent="Enemies" instance=ExtResource("8_cfcr7")]
+position = Vector2(2243, 315)
