@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://b010vaq5shj3x"]
+[gd_scene load_steps=22 format=3 uid="uid://b010vaq5shj3x"]
 
 [ext_resource type="Script" uid="uid://haw6uo56xe0j" path="res://Assets/Scripts/PlayerAnimator.gd" id="1_b2ifw"]
 [ext_resource type="Script" uid="uid://c4wv4ekiv46j7" path="res://Assets/Scripts/PlayerController.gd" id="1_jqe1p"]
@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://dc2yplsnsuml7" path="res://Assets/Characters/Slime/Slime Scarf.png" id="5_twodr"]
 [ext_resource type="Texture2D" uid="uid://d1lxo34wtyekq" path="res://Assets/Characters/Slime/Slime Eyes.png" id="6_y63lr"]
 [ext_resource type="Texture2D" uid="uid://bitx16p4iw2di" path="res://Assets/Characters/Slime/Slime Extra.png" id="8_n6g26"]
+[ext_resource type="AudioStream" uid="uid://bby67yh0bl4rb" path="res://Assets/Sounds/punch-2-37333.mp3" id="9_twodr"]
 
 [sub_resource type="Animation" id="Animation_y63lr"]
 resource_name = "Attack"
@@ -640,7 +641,6 @@ height = 26.0
 
 [node name="Player" type="CharacterBody2D"]
 z_index = 10
-platform_on_leave = 2
 script = ExtResource("1_jqe1p")
 
 [node name="Camera2D" type="Camera2D" parent="."]
@@ -649,7 +649,6 @@ zoom = Vector2(3, 3)
 limit_left = 65
 limit_top = 33
 limit_right = 4295
-limit_bottom = 781
 
 [node name="Character" type="Node2D" parent="." node_paths=PackedStringArray("animation_player")]
 script = ExtResource("1_b2ifw")
@@ -717,5 +716,9 @@ shape = SubResource("CircleShape2D_n6g26")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
 position = Vector2(-0.5, 3)
 shape = SubResource("CapsuleShape2D_jqe1p")
+
+[node name="AttackingSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("9_twodr")
+volume_db = 7.0
 
 [connection signal="timeout" from="Character/AttackCooldown" to="Character" method="_on_attack_cooldown_timeout"]

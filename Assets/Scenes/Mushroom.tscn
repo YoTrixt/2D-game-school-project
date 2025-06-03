@@ -1,4 +1,4 @@
-[gd_scene load_steps=54 format=3 uid="uid://bs70u4xqdxj6q"]
+[gd_scene load_steps=55 format=3 uid="uid://bs70u4xqdxj6q"]
 
 [ext_resource type="Script" uid="uid://3hqdf8ydypjm" path="res://Assets/Scripts/Mushroom.gd" id="1_4xpmc"]
 [ext_resource type="Texture2D" uid="uid://on17cbfhgnh6" path="res://Assets/Characters/Enemies/Mushroom/Mushroom-Idle.png" id="2_4tb5l"]
@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cy0nyslyfalt4" path="res://Assets/Characters/Enemies/Mushroom/Mushroom-Run.png" id="3_oyimh"]
 [ext_resource type="Texture2D" uid="uid://cfbfwn3rhewr4" path="res://Assets/Characters/Enemies/Mushroom/Mushroom-Hit.png" id="4_aobry"]
 [ext_resource type="Texture2D" uid="uid://d3clxrl682qh" path="res://Assets/Characters/Enemies/Mushroom/Mushroom-Attack.png" id="6_h7380"]
+[ext_resource type="AudioStream" uid="uid://cq22oogre33p8" path="res://Assets/Sounds/hard-punch-90179.mp3" id="7_4dog0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0wqrc"]
 atlas = ExtResource("6_h7380")
@@ -378,6 +379,10 @@ shape = SubResource("CapsuleShape2D_h7380")
 
 [node name="Marker2D" type="Marker2D" parent="."]
 position = Vector2(0, 17)
+
+[node name="EnemyAttackingSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_4dog0")
+volume_db = 10.0
 
 [connection signal="timeout" from="DirectionTimer" to="." method="_on_direction_timer_timeout"]
 [connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]

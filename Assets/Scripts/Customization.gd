@@ -67,6 +67,18 @@ func _on_continue_button_pressed():
 	TimeCounter.visible = true
 	GameManager.StopWatch.Running = true
 	Potato_Counter.visible = true
+	Health_Counter.visible = true
+	var linear = GameManager.MasterVolume / 100.0
+	var db = -80.0 if linear == 0 else 20.0 * log(linear) / log(10)
+	
+	var BackgroundSound = BgMusic
+	BackgroundSound.stream = preload("res://Assets/Sounds/a-little-quirky-167769.mp3")
+	BackgroundSound.volume_db = db
+	BgMusic.play()
+	BgMusic.stream.loop = true
+	var DeathSound = DyingSoundEffect
+	DeathSound.stream = preload("res://Assets/Sounds/roblox-death-sound-effect.mp3")
+	DeathSound.volume_db = db + 40
 
 func _on_back_pressed():
 	get_tree().change_scene_to_file("res://Assets/Scenes/StartMenu.tscn")

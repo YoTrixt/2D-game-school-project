@@ -1,16 +1,18 @@
 extends Node2D
 
-var MasterVolume = GameManager.MasterVolume
+var MasterVolume: int
 @onready var Percentage = $Panel/TabContainer/Settings/Percentage
 
 func _ready():
-	MasterVolume = 50
+	MasterVolume = 100
+	GameManager.MasterVolume = MasterVolume
 
 func _on_master_volume_bar_scrolling():
 	MasterVolume = $Panel/TabContainer/Settings/MasterVolumeBar.value
-	print("The Master Volume is currently: ", MasterVolume, "%")
+	GameManager.MasterVolume = MasterVolume
+	print("The Master Volume is currently: ", GameManager.MasterVolume, "%")
 	Percentage.text = str(MasterVolume, "%")
 
 
-func _on_back_pressed() -> void:
+func _on_back_pressed():
 	get_tree().change_scene_to_file("res://Assets/Scenes/StartMenu.tscn")

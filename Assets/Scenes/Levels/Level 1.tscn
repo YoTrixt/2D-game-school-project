@@ -5,10 +5,10 @@
 [ext_resource type="Script" uid="uid://b76cb8xopoq3s" path="res://Assets/Scripts/Level.gd" id="1_nskmu"]
 [ext_resource type="Texture2D" uid="uid://c73sp0ymn1a64" path="res://Assets/Scenes/Tiles/Clouds/Clouds 1/2.png" id="2_0s6q5"]
 [ext_resource type="PackedScene" uid="uid://b010vaq5shj3x" path="res://Assets/Scenes/Player.tscn" id="2_7kioi"]
-[ext_resource type="PackedScene" uid="uid://clofqeub2tfhd" path="res://Assets/Scenes/PortalNext.tscn" id="3_0s6q5"]
 [ext_resource type="PackedScene" uid="uid://b5g1h60jboiph" path="res://Assets/Scenes/MovingPlatform.tscn" id="4_kry63"]
 [ext_resource type="PackedScene" uid="uid://bs70u4xqdxj6q" path="res://Assets/Scenes/Mushroom.tscn" id="7_kry63"]
 [ext_resource type="PackedScene" uid="uid://camre41pq2yf1" path="res://Assets/Scenes/PotatoPlant.tscn" id="8_cy8pl"]
+[ext_resource type="PackedScene" uid="uid://dunxpcps8i6pi" path="res://Assets/Scenes/PortalNext.tscn" id="8_dvsve"]
 [ext_resource type="PackedScene" uid="uid://533jna5jkitd" path="res://Assets/Scenes/PortalBack.tscn" id="10_dvsve"]
 
 [sub_resource type="Curve2D" id="Curve2D_0l2c8"]
@@ -84,12 +84,11 @@ curve = SubResource("Curve2D_dvsve")
 
 [node name="Portals" type="Node2D" parent="."]
 
-[node name="Portal" parent="Portals" instance=ExtResource("3_0s6q5")]
-z_index = -10
-position = Vector2(4177, 468)
-
 [node name="PortalBack" parent="Portals" instance=ExtResource("10_dvsve")]
 position = Vector2(284, 642)
+
+[node name="PortalPlus" parent="Portals" instance=ExtResource("8_dvsve")]
+position = Vector2(4212, 464)
 
 [node name="Enemies" type="Node2D" parent="."]
 

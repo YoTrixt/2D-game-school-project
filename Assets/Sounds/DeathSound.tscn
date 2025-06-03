@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://c1xupynq748a6"]
+
+[ext_resource type="AudioStream" uid="uid://cmstwb3obdw2i" path="res://Assets/Sounds/roblox-death-sound-effect.mp3" id="1_kvuka"]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D"]
+stream = ExtResource("1_kvuka")
+volume_db = 24.0

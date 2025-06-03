@@ -6,7 +6,7 @@ func _ready():
 	$UpdateTimer.start()  # Starts the repeating timer
 
 func update_potato_counter():
-	$PotatoCount.text = str(GameManager.PotatoCount)	
+	$PotatoCount.text = str(GameManager.PotatoCount)
 
 func _on_update_timer_timeout():
 	update_potato_counter()

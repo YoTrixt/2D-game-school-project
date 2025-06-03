@@ -19,9 +19,20 @@ var Dir: Vector2
 var KnockbackForce = -20.0
 var IsWandering: bool = true
 const gravity = 900.0
+var CanGetHit: bool = true
 
 var Player: CharacterBody2D
 var PlayerInArea = false
+
+
+
+func _ready():
+	var linear = GameManager.MasterVolume / 100.0
+	var db = -80.0 if linear == 0 else 20.0 * log(linear) / log(10)
+	
+	var AttackSound = $EnemyAttackingSound
+	AttackSound.stream = preload("res://Assets/Sounds/hard-punch-90179.mp3")
+	AttackSound.volume_db = db + 15
 
 func _process(delta):
 	if !is_on_floor():
@@ -72,6 +83,8 @@ func handle_animation():
 		AnimatedSprite.play("Attack")
 
 func handle_death():
+	DyingSoundEffect.play()
+	await get_tree().create_timer(1.125).timeout
 	self.queue_free()
 	#create loot drop
 
@@ -86,9 +99,10 @@ func choose(array):
 	return array.front()
 
 func _on_hitbox_area_entered(area):
-		if area == GameManager.PlayerAttackZone:
+		if area == GameManager.PlayerAttackZone and CanGetHit:
 			var Dmg = GameManager.PlayerDmg * GameManager.PlayerDmgMultiplier
 			Health -= Dmg
+			getting_hit_cooldown()
 			ReceivingDmg = true
 			start_chase()
 			if Health <= MinHealth:
@@ -99,6 +113,7 @@ func _on_hitbox_area_entered(area):
 func _on_shroom_attack_area_area_entered(area):
 	if area == GameManager.PlayerHitbox:
 		DealingDmg = true
+		$EnemyAttackingSound.play()
 		await get_tree().create_timer(1.25).timeout
 		DealingDmg = false
 
@@ -106,6 +121,11 @@ func start_chase():
 			IsChasing = true
 			await get_tree().create_timer(5.0).timeout
 			IsChasing = false
+
+func getting_hit_cooldown():
+	CanGetHit = false
+	await get_tree().create_timer(1.0).timeout
+	CanGetHit = true
 
 func SpawnPotato():
 		var PotatoInstance = Potato.instantiate()

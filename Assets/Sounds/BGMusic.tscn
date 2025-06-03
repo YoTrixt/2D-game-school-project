@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://dyiu87bpudo0c"]
+
+[ext_resource type="AudioStream" uid="uid://c7bcisprj3hsu" path="res://Assets/Sounds/a-little-quirky-167769.mp3" id="1_6x6tn"]
+
+[node name="BackGroundMusic" type="AudioStreamPlayer2D"]
+stream = ExtResource("1_6x6tn")
+volume_db = -5.0
+max_distance = 9.22337e+18

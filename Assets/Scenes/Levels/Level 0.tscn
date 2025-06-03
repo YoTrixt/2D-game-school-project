@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://b76cb8xopoq3s" path="res://Assets/Scripts/Level.gd" id="1_ovo5t"]
 [ext_resource type="Texture2D" uid="uid://c6hsv7u4a8jhl" path="res://Assets/Scenes/Tiles/Clouds/Clouds 5/5.png" id="2_3xarl"]
 [ext_resource type="PackedScene" uid="uid://b010vaq5shj3x" path="res://Assets/Scenes/Player.tscn" id="4_8csn5"]
-[ext_resource type="PackedScene" uid="uid://clofqeub2tfhd" path="res://Assets/Scenes/PortalNext.tscn" id="6_fyu0y"]
+[ext_resource type="PackedScene" uid="uid://dunxpcps8i6pi" path="res://Assets/Scenes/PortalNext.tscn" id="7_y4vjc"]
 [ext_resource type="PackedScene" uid="uid://camre41pq2yf1" path="res://Assets/Scenes/PotatoPlant.tscn" id="7_yyg56"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8csn5"]
@@ -50,9 +50,6 @@ shape = SubResource("CapsuleShape2D_8csn5")
 [node name="Player" parent="." instance=ExtResource("4_8csn5")]
 position = Vector2(1876, 480)
 
-[node name="PortalNext" parent="." instance=ExtResource("6_fyu0y")]
-position = Vector2(2801, 470)
-
 [node name="PotatoPlant" parent="." instance=ExtResource("7_yyg56")]
 position = Vector2(2467, 486)
 
@@ -61,3 +58,6 @@ position = Vector2(2580, 486)
 
 [node name="PotatoPlant3" parent="." instance=ExtResource("7_yyg56")]
 position = Vector2(2686, 486)
+
+[node name="PortalPlus" parent="." instance=ExtResource("7_y4vjc")]
+position = Vector2(2808, 466)

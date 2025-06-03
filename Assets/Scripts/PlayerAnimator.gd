@@ -23,6 +23,7 @@ var last_direction := 1  # 1 = right, -1 = left
 func _process(_delta):
 	if !GameManager.PlayerAlive:
 		animation_player.play("Dead")
+		DyingSoundEffect.play()
 		await get_tree().create_timer(1.2).timeout
 		get_tree().change_scene_to_file("res://Assets/Scenes/DeathScene.tscn")
 	
@@ -37,7 +38,7 @@ func _process(_delta):
 			sprite.flip_h = flip
 		AttackZone.scale.x = -1.0 if flip else 1.0
 		
-	if !GameManager.IsDealingDamage:
+	if !GameManager.IsDealingDamage and !GameManager.GettingHit:
 		if abs(GameManager.PlayerBody.velocity.x) > 0.0:
 			animation_player.play("Walk")
 		else:
@@ -47,6 +48,10 @@ func _process(_delta):
 			animation_player.play("Jump")
 		elif GameManager.PlayerBody.velocity.y > 0.0:
 			animation_player.play("Fall")
+	
+	if GameManager.GettingHit:
+		await get_tree().create_timer(0.5).timeout
+		animation_player.play("Hit")
 	
 	if Input.is_action_just_pressed("Attack") and GameManager.PlayerBody.is_on_floor() and GameManager.AllowAttack:
 		animation_player.play("Attack")

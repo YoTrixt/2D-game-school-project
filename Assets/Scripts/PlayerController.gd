@@ -25,15 +25,23 @@ func _ready():
 	GameManager.PlayerDmg = PlayerDamage
 	GameManager.PlayerAttackZone = $AttackZone
 	AttackZoneCollision.disabled = true
+	
+	var linear = GameManager.MasterVolume / 100.0
+	var db = -80.0 if linear == 0 else 20.0 * log(linear) / log(10)
+	
+	var AttackSound = $AttackingSound
+	AttackSound.stream = preload("res://Assets/Sounds/punch-2-37333.mp3")
+	AttackSound.volume_db = db + 25
 
 func _process(_dealt):
 	if !Dead:
 		if Input.is_action_just_pressed("Attack") and is_on_floor() and GameManager.AllowAttack:
+			$AttackingSound.play()
 			toggle_attack_collision()
 
 func toggle_attack_collision():
 	AttackZoneCollision.disabled = false
-	await get_tree().create_timer(0.4).timeout
+	await get_tree().create_timer(1).timeout
 	AttackZoneCollision.disabled = true
 
 func _physics_process(delta):
@@ -76,14 +84,16 @@ func take_damage(Damage):
 	if Damage != 0:
 		if Health > 0:
 			Health -= Damage
+			GameManager.PlayerHP = Health
 			if Health <= MinHealth:
 				Health = 0
 				Dead = true
 				GameManager.PlayerAlive = false
 				
 			take_damage_cooldown(1.0)
-			$Character/AnimationPlayer.play("Hit")
+			GameManager.GettingHit = true
 			await get_tree().create_timer(0.8).timeout
+			GameManager.GettingHit = false
 
 func take_damage_cooldown(WaitTime):
 	CanReceiveDmg = false

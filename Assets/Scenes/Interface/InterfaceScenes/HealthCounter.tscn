@@ -1,0 +1,56 @@
+[gd_scene load_steps=4 format=3 uid="uid://d2yxdayeqb24q"]
+
+[ext_resource type="Texture2D" uid="uid://bda0j0tstjopj" path="res://Assets/Scenes/Interface/InterfaceAssets/CounterBG.png" id="1_ocums"]
+[ext_resource type="Script" uid="uid://dulv0qd1a4y1h" path="res://Assets/Scenes/Interface/InterfaceScripts/HealthCounter.gd" id="2_o1k7w"]
+[ext_resource type="Texture2D" uid="uid://d0ptloew2fj52" path="res://Assets/Scenes/Interface/InterfaceAssets/HeartIcon.png" id="2_scveo"]
+
+[node name="HPCounter" type="CanvasLayer"]
+
+[node name="NinePatchRect" type="NinePatchRect" parent="."]
+texture_filter = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -351.0
+offset_right = -234.0
+offset_bottom = 40.0
+grow_horizontal = 0
+scale = Vector2(3, 3)
+texture = ExtResource("1_ocums")
+script = ExtResource("2_o1k7w")
+
+[node name="HealthCount" type="Label" parent="NinePatchRect"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 13.0
+offset_top = -26.0
+offset_right = 72.0
+offset_bottom = 25.0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 48
+text = "100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="NinePatchRect"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -41.0
+offset_top = -15.0
+offset_right = -8.0
+offset_bottom = 15.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("2_scveo")
+
+[node name="UpdateTimer" type="Timer" parent="NinePatchRect"]
+wait_time = 0.5
+
+[connection signal="timeout" from="NinePatchRect/UpdateTimer" to="NinePatchRect" method="_on_update_timer_timeout"]

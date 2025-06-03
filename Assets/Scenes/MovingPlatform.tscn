@@ -31,6 +31,7 @@ rotates = false
 remote_path = NodePath("../../AnimatableBody2D")
 
 [node name="CancelAttack" type="Area2D" parent="PathFollow2D"]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PathFollow2D/CancelAttack"]
 position = Vector2(0, -39.5)

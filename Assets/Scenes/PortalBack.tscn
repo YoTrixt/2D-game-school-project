@@ -42,7 +42,7 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_w2qp5"]
 radius = 28.2312
 
-[node name="PortalBack" type="Area2D"]
+[node name="PortalNext" type="Area2D"]
 texture_filter = 1
 script = ExtResource("1_g32ly")
 

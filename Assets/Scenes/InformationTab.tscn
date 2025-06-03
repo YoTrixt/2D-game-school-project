@@ -89,9 +89,10 @@ theme_override_colors/font_hovered_color = Color(1, 1, 1, 1)
 theme_override_colors/drop_mark_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 30
 tab_alignment = 1
-current_tab = 0
+current_tab = 1
 
 [node name="Overview" type="TabBar" parent="Panel/TabContainer"]
+visible = false
 texture_filter = 1
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -120,7 +121,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Controls" type="TabBar" parent="Panel/TabContainer"]
-visible = false
 texture_filter = 1
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -138,6 +138,7 @@ text = "Left: A or Left Arrow
 Right: D or Right Arrow
 
 Jump: Spacebar or W or Up Arrow
+(You can double jump)
 
 Interact: F
 
@@ -191,7 +192,7 @@ grow_vertical = 2
 theme_override_styles/scroll = SubResource("StyleBoxFlat_f6a4l")
 theme_override_styles/grabber_highlight = SubResource("StyleBoxFlat_70bxo")
 theme_override_styles/grabber_pressed = SubResource("StyleBoxFlat_cny44")
-value = 50.0
+value = 100.0
 rounded = true
 
 [node name="Percentage" type="Label" parent="Panel/TabContainer/Settings"]
@@ -208,7 +209,7 @@ offset_bottom = 116.5
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 50
-text = "50.0%"
+text = "100%"
 horizontal_alignment = 1
 vertical_alignment = 1
 
