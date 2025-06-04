@@ -1,4 +1,6 @@
 extends NinePatchRect
+#Shows the health of the Player character
+#Infinite loop that checks to always update the Player health
 
 func _ready():
 	GameManager.HealthCounter = self

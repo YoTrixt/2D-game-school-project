@@ -1,4 +1,5 @@
 extends Node2D
+#Just a general code for the levels, mostly used for customization purposes
 
 @onready var PlayerCam = $Player/Camera2D
 @onready var Character = $Player/Character

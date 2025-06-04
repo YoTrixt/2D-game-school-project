@@ -1,7 +1,6 @@
 extends Area2D
 class_name PortalBack
-
-@export var Sprite : AnimatedSprite2D
+#Self explanatory, teleports the player to the previous scene
 
 func _on_body_entered(body):
 	if body is PlayerController:

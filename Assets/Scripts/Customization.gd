@@ -1,7 +1,9 @@
 extends Node2D
+#Character customization scene
 
+#Variables for faster coding
 @onready var PlayerCam = $Player/Camera2D
-@onready var pickers := {
+@onready var Pickers := {
 	"Head": $VBoxContainer/Head/HeadPicker,
 	"Body": $VBoxContainer/Body/BodyPicker,
 	"Scarf": $VBoxContainer/Scarf/ScarfPicker,
@@ -11,11 +13,13 @@ extends Node2D
 @onready var Character := $Player/Character
 
 func _ready():
+	#Makes the character scene into a "model" + loads the saved customizations
 	PlayerCam.enabled = false
 	GameManager.PlayerBody.set_physics_process(false)
 	GameManager.Customization = self
 	load_customization()
 
+#Function for the color picking
 func _on_head_picker_color_changed(color):
 	Character.set_color("Head", color)
 
@@ -32,13 +36,15 @@ func _on_outline_picker_color_changed(color):
 	Character.set_color("Outline", color)
 
 func _on_save_button_pressed():
+	#Calls the save function
 	ButtonSound.play()
 	save_customization()
 
 func save_customization():
+	#Saves the character customizations into the save_path from GameManager
 	var config_file := ConfigFile.new()
-	for part in pickers.keys():
-		config_file.set_value("Customization", part, pickers[part].color)
+	for part in Pickers.keys():
+		config_file.set_value("Customization", part, Pickers[part].color)
 	
 	var error := config_file.save(GameManager.save_path)
 	if error != OK:
@@ -47,23 +53,25 @@ func save_customization():
 		print("Customization saved successfully!")
 
 func load_customization():
+	#Applies the customizations from the save file onto the Player scene
 	var config_file := ConfigFile.new()
 	var error := config_file.load(GameManager.save_path)
 
 	if error != OK:
 		print("Load customization error: ", error)
 		# fallback to white
-		for part in pickers.keys():
-			pickers[part].color = Color.WHITE
+		for part in Pickers.keys():
+			Pickers[part].color = Color.WHITE
 			Character.set_color(part, Color.WHITE)
 		return
 
-	for part in pickers.keys():
+	for part in Pickers.keys():
 		var color: Color = config_file.get_value("Customization", part, Color.WHITE)
-		pickers[part].color = color
+		Pickers[part].color = color
 		Character.set_color(part, color)
 
 func _on_continue_button_pressed():
+	#Button to start the game + works as a secondary onready 
 	ButtonSound.play()
 	get_tree().change_scene_to_file("res://Assets/Scenes/Levels/Level 0.tscn")
 	TimeCounter.visible = true
@@ -83,5 +91,6 @@ func _on_continue_button_pressed():
 	DeathSound.volume_db = db + 30
 
 func _on_back_pressed():
+	#Button to go back to the starting menu for different purposes
 	ButtonSound.play()
 	get_tree().change_scene_to_file("res://Assets/Scenes/StartMenu.tscn")

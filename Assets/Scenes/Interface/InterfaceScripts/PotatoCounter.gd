@@ -1,4 +1,6 @@
 extends NinePatchRect
+#Potato counter to show the Player the amount of potatoes they possess 
+#Infinite loop that always updates the potato count
 
 func _ready():
 	GameManager.PotatoCounter = self

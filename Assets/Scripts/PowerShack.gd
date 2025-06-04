@@ -1,4 +1,5 @@
 extends Area2D
+#Scene that helps the player access the upgrading menu
 
 func _on_body_entered(body):
 	if body is PlayerController:

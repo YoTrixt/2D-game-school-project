@@ -1,10 +1,9 @@
 extends CharacterBody2D
-#class_name PlayerController is being used by portal
 class_name PlayerController
+#PlayerController is the main Player character script
 
-
+#General variables
 var JumpCount: float
-
 @onready var PlayerDamage = GameManager.PlayerDmg
 @onready var PlayerSpeed = GameManager.PlayerSpeed
 @onready var JumpPower = GameManager.PlayerJump
@@ -12,12 +11,10 @@ var JumpLimit = 2
 var SpeedMultiplier = 30.0
 var JumpMultiplier = -30.0
 var direction = 0
-
 @onready var Health = GameManager.PlayerHP
 var MinHealth = 0
 var CanReceiveDmg: bool = true
 var Dead: bool = false
-
 @onready var AttackZoneCollision = $AttackZone/CollisionShape2D
 
 func _ready():
@@ -35,27 +32,26 @@ func _ready():
 	AttackSound.volume_db = db + 25
 
 func _process(_dealt):
+	#Handles sound + calls the combat function
 	if !Dead:
 		if Input.is_action_just_pressed("Attack") and is_on_floor() and GameManager.AllowAttack:
 			$AttackingSound.play()
 			toggle_attack_collision()
 	
+	#Debugging purposes
 	if Input.is_action_just_pressed("Info"):
 		print("Player damage: ", PlayerDamage)
 		print("Player speed: ", PlayerSpeed)
 		print("Player jump power: ", JumpPower)
 
-func refresh_stats():
-	PlayerDamage = GameManager.PlayerDmg
-	PlayerSpeed = GameManager.PlayerSpeed
-	JumpPower = GameManager.PlayerJump
-
 func toggle_attack_collision():
+	#Main combat function
 	AttackZoneCollision.disabled = false
 	await get_tree().create_timer(1).timeout
 	AttackZoneCollision.disabled = true
 
 func _physics_process(delta):
+	#General movement function
 	GameManager.PlayerHitbox = $Hitbox
 	#Gravity
 	if not is_on_floor():
@@ -81,6 +77,7 @@ func _physics_process(delta):
 		move_and_slide()
 
 func check_hitbox():
+	#Secondary combat function
 	var HitboxAreas = $Hitbox.get_overlapping_areas()
 	var Damage: float
 	if HitboxAreas:
@@ -94,6 +91,7 @@ func check_hitbox():
 		take_damage(Damage)
 
 func take_damage(Damage):
+	#Function for losing hp once hit 
 	if Damage != 0:
 		if Health > 0:
 			Health -= Damage
@@ -110,6 +108,7 @@ func take_damage(Damage):
 
 
 func take_damage_cooldown(WaitTime):
+	#Cooldown on receiving damage to not insta die
 	CanReceiveDmg = false
 	await get_tree().create_timer(WaitTime).timeout
 	CanReceiveDmg = true

@@ -52,7 +52,7 @@ position = Vector2(2467, 486)
 position = Vector2(2580, 486)
 
 [node name="PotatoPlant3" parent="Plants" instance=ExtResource("7_yyg56")]
-position = Vector2(2686, 486)
+position = Vector2(2687, 485)
 
 [node name="PowerShack" parent="." instance=ExtResource("8_y4vjc")]
 position = Vector2(2022, 464)

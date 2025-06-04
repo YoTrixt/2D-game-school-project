@@ -186,7 +186,7 @@ vertical_alignment = 1
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 96
-text = "100 > 110"
+text = "100 => 110"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -206,7 +206,7 @@ vertical_alignment = 1
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 96
-text = "15 > 17.5"
+text = "15 => 17.5"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -226,7 +226,7 @@ vertical_alignment = 1
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 96
-text = "3.75 > 4.5"
+text = "3.75 => 4.5"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -246,7 +246,7 @@ vertical_alignment = 1
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 96
-text = "10 > 13"
+text = "10 => 13"
 horizontal_alignment = 1
 vertical_alignment = 1
 

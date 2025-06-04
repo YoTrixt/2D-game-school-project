@@ -1,4 +1,5 @@
 extends Node2D
+#General information + settings tab for mastervolume scene
 
 var MasterVolume: int
 @onready var Percentage = $Panel/TabContainer/Settings/Percentage
