@@ -101,10 +101,8 @@ script = ExtResource("1_f7jys")
 
 [node name="Panel" type="Panel" parent="."]
 texture_filter = 1
-offset_left = -577.0
-offset_top = -376.0
-offset_right = 2554.0
-offset_bottom = 1722.0
+offset_right = 1920.0
+offset_bottom = 1200.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_0mfb6")
 
 [node name="Player" parent="." instance=ExtResource("1_td8rk")]
@@ -227,20 +225,12 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_517br")
 theme_override_styles/normal = SubResource("StyleBoxFlat_mgu8u")
 text = "Continue"
 
-[node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2(960, 540)
-
 [node name="Back" type="Button" parent="."]
 texture_filter = 3
 offset_left = 52.0
 offset_top = 62.0
 offset_right = 158.0
 offset_bottom = 168.0
-theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
-theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("3_0mfb6")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/focus = SubResource("StyleBoxEmpty_6kjo4")

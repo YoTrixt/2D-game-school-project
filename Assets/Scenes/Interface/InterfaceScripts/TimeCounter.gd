@@ -1,4 +1,5 @@
 extends Panel
+class_name TimeCounterPanel
 
 var time: float = 0.0
 var minutes: float = 0
@@ -10,7 +11,7 @@ func _ready():
 	GameManager.StopWatch = self
 
 func _process(delta):
-	if Running:
+	if Running and GameManager.PlayerAlive:
 		time += delta
 		msec = fmod(time, 1) * 100
 		seconds = fmod(time, 60)

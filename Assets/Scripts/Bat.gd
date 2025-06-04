@@ -11,6 +11,7 @@ var Health = 15.0
 var Dead: bool = false
 var EnemyDamage = 5.0
 var DealingDmg: bool = false
+var CanReceiveDmg: bool = true
 
 @onready var Potato = preload("res://Assets/Scenes/PotatoConsumable.tscn")
 
@@ -72,6 +73,7 @@ func handle_animations():
 		elif Dir.x == 1:
 			AnimSprite.flip_h = true
 	elif Dead:
+		CanReceiveDmg = false
 		AnimSprite.play("Die")
 		await get_tree().create_timer(1).timeout
 		handle_death()
@@ -84,8 +86,8 @@ func handle_death():
 	self.queue_free()
 
 func _on_hitbox_area_entered(area):
-	if area == GameManager.PlayerAttackZone:
-		var Dmg = GameManager.PlayerDmg * GameManager.PlayerDmgMultiplier
+	if area == GameManager.PlayerAttackZone and CanReceiveDmg:
+		var Dmg = GameManager.PlayerDmg
 		Health -= Dmg
 		if Health <= MinHealth:
 			Health = MinHealth

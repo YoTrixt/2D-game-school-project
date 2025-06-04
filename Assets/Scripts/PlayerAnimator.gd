@@ -21,11 +21,12 @@ func _ready():
 var last_direction := 1  # 1 = right, -1 = left
 
 func _process(_delta):
-	if !GameManager.PlayerAlive:
+	if !GameManager.PlayerAlive and !GameManager.DeathSceneStarted:
 		animation_player.play("Dead")
 		DyingSoundEffect.play()
-		await get_tree().create_timer(5).timeout
-		get_tree().change_scene_to_file("res://Assets/Scenes/DeathScene.tscn")
+		var tree = get_tree()
+		await get_tree().create_timer(1.2).timeout
+		tree.change_scene_to_file("res://Assets/Scenes/DeathScene.tscn")
 	
 	var direction = GameManager.PlayerBody.direction
 		

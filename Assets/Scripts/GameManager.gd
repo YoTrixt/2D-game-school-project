@@ -7,11 +7,12 @@ var PlayerBody: CharacterBody2D
 var PlayerAlive: bool = true
 var PlayerHP: int = 100
 var HealthCounter = NinePatchRect
-var PlayerDmg: float
+var PlayerDmg: float = 15.0
+var PlayerSpeed: float = 3.75
+var PlayerJump: float = 10.0
 var IsDealingDamage: bool = false
 var AllowAttack: bool = true
 var PlayerHitbox: Area2D
-var PlayerDmgMultiplier: float = 1.00
 var GettingHit: bool = false
 var PlayerAttackZone = Area2D
 
@@ -22,7 +23,7 @@ var BatAttackZone: Area2D
 var BatDmg: float
 
 var PotatoCounter = NinePatchRect
-var PotatoCount = 0
+var PotatoCount = 30
 var AllowDrop: bool = true
 var PlantStates := {}
 
@@ -31,9 +32,9 @@ var Customization: Node2D
 
 var StopWatch: Panel
 var EndGame: bool = false
-#	var DeathSound = preload("")
+var DeathSceneStarted: bool = false
 
-var MasterVolume: int = 50
+var MasterVolume: int = 100
 var save_path := "user://customization.cfg"
 
 func _ready():

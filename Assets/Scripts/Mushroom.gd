@@ -96,7 +96,7 @@ func choose(array):
 
 func _on_hitbox_area_entered(area):
 		if area == GameManager.PlayerAttackZone and CanGetHit:
-			var Dmg = GameManager.PlayerDmg * GameManager.PlayerDmgMultiplier
+			var Dmg = GameManager.PlayerDmg
 			Health -= Dmg
 			getting_hit_cooldown(1.0)
 			ReceivingDmg = true

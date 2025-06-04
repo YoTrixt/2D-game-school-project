@@ -2,18 +2,18 @@ extends CharacterBody2D
 #class_name PlayerController is being used by portal
 class_name PlayerController
 
-@export var PlayerSpeed = 3.75
-@export var JumpPower = 10.0
-@export var JumpLimit = 2.0
-@export var PlayerDamage = 15.0
+
 var JumpCount: float
 
+@onready var PlayerDamage = GameManager.PlayerDmg
+@onready var PlayerSpeed = GameManager.PlayerSpeed
+@onready var JumpPower = GameManager.PlayerJump
+var JumpLimit = 2
 var SpeedMultiplier = 30.0
 var JumpMultiplier = -30.0
 var direction = 0
 
 @onready var Health = GameManager.PlayerHP
-var MaxHealth = 100
 var MinHealth = 0
 var CanReceiveDmg: bool = true
 var Dead: bool = false
@@ -21,8 +21,9 @@ var Dead: bool = false
 @onready var AttackZoneCollision = $AttackZone/CollisionShape2D
 
 func _ready():
+	$Camera2D.enabled = false
+	set_physics_process(false)
 	GameManager.PlayerBody = self
-	GameManager.PlayerDmg = PlayerDamage
 	GameManager.PlayerAttackZone = $AttackZone
 	AttackZoneCollision.disabled = true
 	
@@ -38,6 +39,16 @@ func _process(_dealt):
 		if Input.is_action_just_pressed("Attack") and is_on_floor() and GameManager.AllowAttack:
 			$AttackingSound.play()
 			toggle_attack_collision()
+	
+	if Input.is_action_just_pressed("Info"):
+		print("Player damage: ", PlayerDamage)
+		print("Player speed: ", PlayerSpeed)
+		print("Player jump power: ", JumpPower)
+
+func refresh_stats():
+	PlayerDamage = GameManager.PlayerDmg
+	PlayerSpeed = GameManager.PlayerSpeed
+	JumpPower = GameManager.PlayerJump
 
 func toggle_attack_collision():
 	AttackZoneCollision.disabled = false
@@ -96,6 +107,7 @@ func take_damage(Damage):
 			GameManager.GettingHit = true
 			await get_tree().create_timer(0.8).timeout
 			GameManager.GettingHit = false
+
 
 func take_damage_cooldown(WaitTime):
 	CanReceiveDmg = false

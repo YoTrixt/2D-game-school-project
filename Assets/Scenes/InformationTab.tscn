@@ -65,7 +65,7 @@ script = ExtResource("1_f6a4l")
 
 [node name="Panel" type="Panel" parent="."]
 offset_right = 1920.0
-offset_bottom = 1080.0
+offset_bottom = 1200.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_jxuvx")
 
 [node name="TabContainer" type="TabContainer" parent="Panel"]
@@ -76,10 +76,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -588.0
-offset_top = -301.0
-offset_right = 588.0
-offset_bottom = 301.0
+offset_left = -750.0
+offset_top = -400.0
+offset_right = 750.0
+offset_bottom = 400.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -87,7 +87,7 @@ theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
 theme_override_colors/font_unselected_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hovered_color = Color(1, 1, 1, 1)
 theme_override_colors/drop_mark_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 64
 tab_alignment = 1
 current_tab = 2
 
@@ -99,10 +99,19 @@ metadata/_tab_index = 0
 
 [node name="Label" type="Label" parent="Panel/TabContainer/Overview"]
 texture_filter = 1
-layout_mode = 0
-offset_right = 1176.0
-offset_bottom = 563.0
-theme_override_font_sizes/font_size = 32
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -588.0
+offset_top = -281.5
+offset_right = 588.0
+offset_bottom = 281.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
 text = "Hello and Welcome to Slime Exploits!
 
 
@@ -128,10 +137,19 @@ metadata/_tab_index = 1
 
 [node name="Label" type="Label" parent="Panel/TabContainer/Controls"]
 texture_filter = 1
-layout_mode = 0
-offset_right = 1176.0
-offset_bottom = 563.0
-theme_override_font_sizes/font_size = 32
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -588.0
+offset_top = -281.5
+offset_right = 588.0
+offset_bottom = 281.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
 text = "Left: A or Left Arrow
 
 Right: D or Right Arrow
@@ -162,13 +180,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -174.0
-offset_top = -98.5
-offset_right = 175.0
-offset_bottom = -19.5
+offset_left = -284.0
+offset_top = -161.0
+offset_right = 286.0
+offset_bottom = -51.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 64
+theme_override_font_sizes/font_size = 96
 text = "Master Volume"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -181,10 +199,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -192.0
-offset_top = 5.5
-offset_right = 192.0
-offset_bottom = 55.5
+offset_left = -384.0
+offset_top = -50.0
+offset_right = 384.0
+offset_bottom = 50.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/scroll = SubResource("StyleBoxFlat_f6a4l")
@@ -201,26 +219,22 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -272.0
-offset_top = 65.5
+offset_top = 58.0
 offset_right = 272.0
-offset_bottom = 116.5
+offset_bottom = 154.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 48
+theme_override_font_sizes/font_size = 96
 text = "100%"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2(960, 541)
-zoom = Vector2(1.5, 1.5)
-
 [node name="Back" type="Button" parent="."]
 texture_filter = 3
-offset_left = 343.0
-offset_top = 197.0
-offset_right = 449.0
-offset_bottom = 303.0
+offset_left = 40.0
+offset_top = 36.0
+offset_right = 252.0
+offset_bottom = 248.0
 scale = Vector2(0.5, 0.5)
 theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
@@ -234,6 +248,8 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_vt834")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_jkgnb")
 theme_override_styles/normal = SubResource("StyleBoxFlat_gl70f")
 icon = ExtResource("3_70bxo")
+icon_alignment = 1
+expand_icon = true
 
 [connection signal="scrolling" from="Panel/TabContainer/Settings/MasterVolumeBar" to="." method="_on_master_volume_bar_scrolling"]
 [connection signal="pressed" from="Back" to="." method="_on_back_pressed"]

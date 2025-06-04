@@ -1,18 +1,28 @@
-[gd_scene format=3 uid="uid://b0knl6pi607fk"]
+[gd_scene load_steps=3 format=3 uid="uid://b0knl6pi607fk"]
+
+[ext_resource type="Script" uid="uid://dgmoaij2auays" path="res://Assets/Scripts/DeathScene.gd" id="1_7jw5d"]
+[ext_resource type="PackedScene" uid="uid://b010vaq5shj3x" path="res://Assets/Scenes/Player.tscn" id="1_lioit"]
 
 [node name="DeathScene" type="Node2D"]
+script = ExtResource("1_7jw5d")
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(960, 340)
 
 [node name="Control" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 1920.0
-offset_bottom = 1080.0
+offset_bottom = 1200.0
 
 [node name="ColorRect" type="ColorRect" parent="Control"]
 texture_filter = 1
-layout_mode = 0
-offset_right = 1920.0
-offset_bottom = 1080.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 color = Color(0, 0, 0, 1)
@@ -32,12 +42,11 @@ offset_bottom = 8.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(1, 0, 0, 1)
-theme_override_font_sizes/font_size = 100
+theme_override_font_sizes/font_size = 128
 text = "You have died!!!
 Loser lol"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2(960, 540)
-zoom = Vector2(2, 2)
+[node name="Player" parent="." instance=ExtResource("1_lioit")]
+visible = false
