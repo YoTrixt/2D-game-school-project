@@ -16,7 +16,6 @@ var CanReceiveDmg: bool = true
 var Dir: Vector2
 
 #Variables for the Player character
-var Player: CharacterBody2D
 var PlayerInArea = false
 
 func _ready():
@@ -48,8 +47,7 @@ func move(delta):
 		if !IsChasing:
 			velocity += Dir * Speed * delta
 		elif IsChasing:
-			Player = GameManager.PlayerBody
-			velocity = position.direction_to(Player.position) * Speed
+			velocity = position.direction_to(GameManager.PlayerBody.position) * Speed
 			Dir.x = abs(velocity.x) / velocity.x
 	elif Dead:
 		velocity.x = 0.0

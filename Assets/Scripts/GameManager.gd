@@ -30,6 +30,9 @@ var PotatoCount = 0
 var AllowDrop: bool = true
 var PlantStates := {}
 
+#Global varialbes related to the power ups
+var ScrollStates := {}
+
 #Variables for the character customization
 var Character: Node2D
 var Customization: Node2D
@@ -57,6 +60,9 @@ func _process(_float):
 	if Input.is_action_just_pressed("Info"):
 		print("Current Level: ", CurrentLevel)
 		print("Current HP: ", PlayerHP)
+		print("Current Dmg: ", PlayerDmg)
+		print("Current Speed: ", PlayerSpeed)
+		print("Current Jump: ", PlayerJump)
 
 func load_customization_to(character):
 	#Function to load the character customizations

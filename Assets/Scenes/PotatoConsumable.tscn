@@ -1,8 +1,9 @@
-[gd_scene load_steps=16 format=3 uid="uid://1b7jiftjkbdx"]
+[gd_scene load_steps=17 format=3 uid="uid://1b7jiftjkbdx"]
 
 [ext_resource type="Script" uid="uid://cfdxr1j4yasjd" path="res://Assets/Scripts/PotatoConsumable.gd" id="1_6sxr3"]
 [ext_resource type="Texture2D" uid="uid://dh3fmiq1puqgw" path="res://Assets/Characters/Consumables/PotatoEaten.png" id="1_yf8p1"]
 [ext_resource type="Texture2D" uid="uid://bw2cdtpu58n47" path="res://Assets/Characters/Consumables/Potato.png" id="2_6sxr3"]
+[ext_resource type="AudioStream" uid="uid://bvn1q18k5o5oc" path="res://Assets/Sounds/ding-sound-246413.mp3" id="4_ujm57"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ujm57"]
 atlas = ExtResource("1_yf8p1")
@@ -104,5 +105,8 @@ autoplay = "Idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PickUpArea"]
 shape = SubResource("CircleShape2D_yf8p1")
+
+[node name="PickUpSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_ujm57")
 
 [connection signal="body_entered" from="PickUpArea" to="." method="_on_pick_up_area_body_entered"]

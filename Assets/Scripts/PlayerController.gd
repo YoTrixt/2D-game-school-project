@@ -3,19 +3,19 @@ class_name PlayerController
 #PlayerController is the main Player character script
 
 #General variables
-var JumpCount: float
-@onready var PlayerDamage = GameManager.PlayerDmg
-@onready var PlayerSpeed = GameManager.PlayerSpeed
-@onready var JumpPower = GameManager.PlayerJump
-var JumpLimit = 2
-var SpeedMultiplier = 30.0
-var JumpMultiplier = -30.0
-var direction = 0
 @onready var Health = GameManager.PlayerHP
 var MinHealth = 0
 var CanReceiveDmg: bool = true
 var Dead: bool = false
+@onready var PlayerDamage = GameManager.PlayerDmg
 @onready var AttackZoneCollision = $AttackZone/CollisionShape2D
+@onready var PlayerSpeed = GameManager.PlayerSpeed
+var SpeedMultiplier = 30.0
+@onready var JumpPower = GameManager.PlayerJump
+var JumpLimit = 2
+var JumpCount: float
+var JumpMultiplier = -30.0
+var direction = 0
 
 func _ready():
 	$Camera2D.enabled = false
@@ -106,9 +106,14 @@ func take_damage(Damage):
 			await get_tree().create_timer(0.8).timeout
 			GameManager.GettingHit = false
 
-
 func take_damage_cooldown(WaitTime):
 	#Cooldown on receiving damage to not insta die
 	CanReceiveDmg = false
 	await get_tree().create_timer(WaitTime).timeout
 	CanReceiveDmg = true
+
+func refresh_stats():
+	#Function to refresh stats on PowerUp pickup
+	PlayerDamage = GameManager.PlayerDmg
+	PlayerSpeed = GameManager.PlayerSpeed
+	JumpPower = GameManager.PlayerJump

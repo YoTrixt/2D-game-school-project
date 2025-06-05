@@ -19,7 +19,6 @@ const Gravity = 900.0
 var CanGetHit: bool = true
 
 #Variables for the Player character
-var Player: CharacterBody2D
 var PlayerInArea = false
 
 func _ready():
@@ -39,7 +38,6 @@ func _process(delta):
 	
 	GameManager.ShroomDmg = EnemyDamage
 	GameManager.ShroomAttackZone = $ShroomAttackArea
-	Player = GameManager.PlayerBody
 	
 	move(delta)
 	handle_animation()
@@ -51,11 +49,11 @@ func move(delta):
 		if !IsChasing:
 			velocity += Dir * MushroomSpeed * delta
 		elif IsChasing and !ReceivingDmg:
-			var DirToPlayer = position.direction_to(Player.position) * MushroomSpeed
+			var DirToPlayer = position.direction_to(GameManager.PlayerBody.position) * MushroomSpeed
 			velocity.x = DirToPlayer.x
 			Dir.x = abs(velocity.x) / velocity.x
 		elif ReceivingDmg:
-			var KnockbackDir = position.direction_to(Player.position) * KnockbackForce
+			var KnockbackDir = position.direction_to(GameManager.PlayerBody.position) * KnockbackForce
 			velocity.x = KnockbackDir.x
 	elif Dead:
 		velocity.x = 0.0

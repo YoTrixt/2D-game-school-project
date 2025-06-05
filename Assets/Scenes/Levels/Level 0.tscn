@@ -1,31 +1,39 @@
-[gd_scene load_steps=9 format=3 uid="uid://bjymshrwrhhyl"]
+[gd_scene load_steps=11 format=3 uid="uid://bjymshrwrhhyl"]
 
 [ext_resource type="Texture2D" uid="uid://dm5ic1dwv52li" path="res://Assets/Scenes/Tiles/Clouds/Clouds 5/1.png" id="1_5mc83"]
 [ext_resource type="TileSet" uid="uid://cwkjs5h2pxvum" path="res://Assets/Scenes/Tiles/Lvl 0 tileset/Clouds/tileset_Clouds.tres" id="1_jug7k"]
 [ext_resource type="Script" uid="uid://b76cb8xopoq3s" path="res://Assets/Scripts/Level.gd" id="1_ovo5t"]
 [ext_resource type="Texture2D" uid="uid://c6hsv7u4a8jhl" path="res://Assets/Scenes/Tiles/Clouds/Clouds 5/5.png" id="2_3xarl"]
 [ext_resource type="PackedScene" uid="uid://b010vaq5shj3x" path="res://Assets/Scenes/Player.tscn" id="4_8csn5"]
+[ext_resource type="Texture2D" uid="uid://dtc8lrwwpcd7p" path="res://Assets/Scenes/Tiles/Clouds/Clouds 5/4.png" id="4_bg1ae"]
 [ext_resource type="PackedScene" uid="uid://dunxpcps8i6pi" path="res://Assets/Scenes/PortalNext.tscn" id="7_y4vjc"]
 [ext_resource type="PackedScene" uid="uid://camre41pq2yf1" path="res://Assets/Scenes/PotatoPlant.tscn" id="7_yyg56"]
 [ext_resource type="PackedScene" uid="uid://cua5hoy6kbcgr" path="res://Assets/Scenes/PowerShack.tscn" id="8_y4vjc"]
+[ext_resource type="PackedScene" uid="uid://c1f86xpnyhg84" path="res://Assets/Scenes/JockeyChicken.tscn" id="10_sy34n"]
 
 [node name="Lvl 0" type="Node2D"]
 script = ExtResource("1_ovo5t")
 
-[node name="Background" type="Sprite2D" parent="."]
+[node name="Map" type="Node2D" parent="."]
+
+[node name="Background" type="Sprite2D" parent="Map"]
 z_index = -11
 texture_filter = 1
 position = Vector2(2383, 390.695)
 scale = Vector2(8.255, 2.6809)
 texture = ExtResource("1_5mc83")
 
-[node name="Clouds" type="Sprite2D" parent="Background"]
+[node name="Clouds" type="Sprite2D" parent="Map/Background"]
 texture_filter = 1
-position = Vector2(0.227831, -1.38767)
-scale = Vector2(0.999209, 1.00748)
+position = Vector2(0.227831, -0.0727473)
+scale = Vector2(0.999209, 1.00045)
 texture = ExtResource("2_3xarl")
 
-[node name="TileMap" type="TileMap" parent="."]
+[node name="Clouds2" type="Sprite2D" parent="Map/Background"]
+texture_filter = 1
+texture = ExtResource("4_bg1ae")
+
+[node name="TileMap" type="TileMap" parent="Map"]
 texture_filter = 1
 tile_set = ExtResource("1_jug7k")
 format = 2
@@ -43,16 +51,19 @@ position = Vector2(2229, 480)
 [node name="PortalPlus" parent="." instance=ExtResource("7_y4vjc")]
 position = Vector2(2808, 466)
 
-[node name="Plants" type="Node2D" parent="."]
+[node name="Consumables" type="Node2D" parent="."]
 
-[node name="PotatoPlant" parent="Plants" instance=ExtResource("7_yyg56")]
+[node name="PotatoPlant" parent="Consumables" instance=ExtResource("7_yyg56")]
 position = Vector2(2467, 486)
 
-[node name="PotatoPlant2" parent="Plants" instance=ExtResource("7_yyg56")]
+[node name="PotatoPlant2" parent="Consumables" instance=ExtResource("7_yyg56")]
 position = Vector2(2580, 486)
 
-[node name="PotatoPlant3" parent="Plants" instance=ExtResource("7_yyg56")]
+[node name="PotatoPlant3" parent="Consumables" instance=ExtResource("7_yyg56")]
 position = Vector2(2687, 485)
 
 [node name="PowerShack" parent="." instance=ExtResource("8_y4vjc")]
 position = Vector2(2022, 464)
+
+[node name="Enemy" parent="." instance=ExtResource("10_sy34n")]
+position = Vector2(2321, 484)

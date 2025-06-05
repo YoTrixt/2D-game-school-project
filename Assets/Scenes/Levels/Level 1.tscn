@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://ber0jg7hgriur"]
+[gd_scene load_steps=17 format=3 uid="uid://ber0jg7hgriur"]
 
 [ext_resource type="Texture2D" uid="uid://cjen2uhyihlap" path="res://Assets/Scenes/Tiles/Clouds/Clouds 1/1.png" id="1_7kioi"]
 [ext_resource type="TileSet" uid="uid://b30n2ql8m3io6" path="res://Assets/Scenes/Tiles/Lvl 1 tileset/tileset_Lvl 1 tileset.tres" id="1_morne"]
@@ -6,10 +6,12 @@
 [ext_resource type="Texture2D" uid="uid://c73sp0ymn1a64" path="res://Assets/Scenes/Tiles/Clouds/Clouds 1/2.png" id="2_0s6q5"]
 [ext_resource type="PackedScene" uid="uid://b010vaq5shj3x" path="res://Assets/Scenes/Player.tscn" id="2_7kioi"]
 [ext_resource type="PackedScene" uid="uid://b5g1h60jboiph" path="res://Assets/Scenes/MovingPlatform.tscn" id="4_kry63"]
+[ext_resource type="Texture2D" uid="uid://ivlsry8ebikj" path="res://Assets/Scenes/Tiles/Clouds/Clouds 1/4.png" id="4_xjim8"]
 [ext_resource type="PackedScene" uid="uid://bs70u4xqdxj6q" path="res://Assets/Scenes/Mushroom.tscn" id="7_kry63"]
 [ext_resource type="PackedScene" uid="uid://camre41pq2yf1" path="res://Assets/Scenes/PotatoPlant.tscn" id="8_cy8pl"]
 [ext_resource type="PackedScene" uid="uid://dunxpcps8i6pi" path="res://Assets/Scenes/PortalNext.tscn" id="8_dvsve"]
 [ext_resource type="PackedScene" uid="uid://533jna5jkitd" path="res://Assets/Scenes/PortalBack.tscn" id="10_dvsve"]
+[ext_resource type="PackedScene" uid="uid://q23jnk4yr0nr" path="res://Assets/Scenes/PowerUpConsumable.tscn" id="12_jg1d2"]
 
 [sub_resource type="Curve2D" id="Curve2D_0l2c8"]
 resource_local_to_scene = true
@@ -47,12 +49,16 @@ script = ExtResource("1_nskmu")
 [node name="Background" type="Sprite2D" parent="Map"]
 z_index = -11
 texture_filter = 1
-position = Vector2(2383, 338)
-scale = Vector2(8.25521, 2.07407)
+position = Vector2(2176, 338)
+scale = Vector2(7.55556, 2.07407)
 texture = ExtResource("1_7kioi")
 
 [node name="Clouds" type="Sprite2D" parent="Map/Background"]
 texture = ExtResource("2_0s6q5")
+
+[node name="Clouds2" type="Sprite2D" parent="Map/Background"]
+texture_filter = 1
+texture = ExtResource("4_xjim8")
 
 [node name="TileMap" type="TileMap" parent="Map"]
 texture_filter = 1
@@ -101,16 +107,16 @@ position = Vector2(2776, 592)
 [node name="Mushroom3" parent="Enemies" instance=ExtResource("7_kry63")]
 position = Vector2(3672, 593)
 
-[node name="Plants" type="Node2D" parent="."]
+[node name="Consumables" type="Node2D" parent="."]
 
-[node name="PotatoPlant" parent="Plants" instance=ExtResource("8_cy8pl")]
+[node name="PotatoPlant" parent="Consumables" instance=ExtResource("8_cy8pl")]
 position = Vector2(824, 663)
 
-[node name="PotatoPlant2" parent="Plants" instance=ExtResource("8_cy8pl")]
+[node name="PotatoPlant2" parent="Consumables" instance=ExtResource("8_cy8pl")]
 position = Vector2(1776, 181)
 
-[node name="PotatoPlant3" parent="Plants" instance=ExtResource("8_cy8pl")]
+[node name="PotatoPlant3" parent="Consumables" instance=ExtResource("8_cy8pl")]
 position = Vector2(912, 453)
 
-[node name="PotatoPlant4" parent="Plants" instance=ExtResource("8_cy8pl")]
-position = Vector2(116, 229)
+[node name="PowerUpConsumable" parent="Consumables" instance=ExtResource("12_jg1d2")]
+position = Vector2(121, 216)
