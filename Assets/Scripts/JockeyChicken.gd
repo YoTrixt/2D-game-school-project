@@ -1,14 +1,12 @@
 extends CharacterBody2D
 
 var CanGetHit: bool = true
-var Health = 200
+var Health = 45
 var MinHealth = 0
 var Dead: bool = false
-var ReceivingDmg: bool = false
 var IsRunning: bool = false
 var Dir: Vector2
 var ChickenSpeed = 50.0
-var KnockbackForce = -50
 var Gravity = 900.0
 
 func _process(delta):
@@ -23,20 +21,14 @@ func _process(delta):
 func move(delta):
 	#The movement functions that controls most of the enemy's behavior
 	if !Dead:
-		$AnimatedSprite2D.play("Idle")
+		$AnimatedSprite2D.play("Walk")
 		if !IsRunning:
 			velocity += Dir * ChickenSpeed * delta
-		elif IsRunning and !ReceivingDmg:
-			var DirFromPlayer = GameManager.PlayerBody.position.direction_to(position) * ChickenSpeed
+		elif IsRunning:
+			var DirFromPlayer = GameManager.PlayerBody.position.direction_to(position) * ChickenSpeed * 3
 			velocity.x = DirFromPlayer.x
 			Dir.x = abs(velocity.x) / velocity.x
-		elif ReceivingDmg:
-			var KnockbackDir = position.direction_to(GameManager.PlayerBody.position) * KnockbackForce
-			velocity.x = KnockbackDir.x
-	elif Dead:
-		CanGetHit = false
-		$AnimatedSprite2D.play("Dead")
-		velocity.x = 0.0
+	
 	
 	if Dir.x == -1:
 		$AnimatedSprite2D.flip_h = false
@@ -49,11 +41,19 @@ func _on_hitbox_area_entered(area):
 		var Dmg = GameManager.PlayerDmg
 		Health -= Dmg
 		getting_hit_cooldown(1.0)
-		ReceivingDmg = true
 		start_running()
 		if Health <= MinHealth:
 			Health = MinHealth
 			Dead = true
+			handle_death()
+
+func handle_death():
+		GameManager.MatchWon = true
+		CanGetHit = false
+		$AnimatedSprite2D.play("Dead")
+		velocity.x = 0.0
+		await get_tree().create_timer(2).timeout
+		get_tree().change_scene_to_file("res://Assets/Scenes/WinningScene.tscn")
 
 func getting_hit_cooldown(wait_time):
 	#Cooldown to not insta kill the enemy by spamming attack
@@ -63,9 +63,10 @@ func getting_hit_cooldown(wait_time):
 
 func start_running():
 	IsRunning = true
+	print("The boss is running")
 	await get_tree().create_timer(7.5).timeout
 	IsRunning = false
-
+	print("The boss is not running.")
 
 func _on_direction_timer_timeout():
 	#Timer for the randomized wandering

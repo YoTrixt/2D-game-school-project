@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://bjymshrwrhhyl"]
+[gd_scene load_steps=10 format=3 uid="uid://bjymshrwrhhyl"]
 
 [ext_resource type="Texture2D" uid="uid://dm5ic1dwv52li" path="res://Assets/Scenes/Tiles/Clouds/Clouds 5/1.png" id="1_5mc83"]
 [ext_resource type="TileSet" uid="uid://cwkjs5h2pxvum" path="res://Assets/Scenes/Tiles/Lvl 0 tileset/Clouds/tileset_Clouds.tres" id="1_jug7k"]
@@ -9,7 +9,6 @@
 [ext_resource type="PackedScene" uid="uid://dunxpcps8i6pi" path="res://Assets/Scenes/PortalNext.tscn" id="7_y4vjc"]
 [ext_resource type="PackedScene" uid="uid://camre41pq2yf1" path="res://Assets/Scenes/PotatoPlant.tscn" id="7_yyg56"]
 [ext_resource type="PackedScene" uid="uid://cua5hoy6kbcgr" path="res://Assets/Scenes/PowerShack.tscn" id="8_y4vjc"]
-[ext_resource type="PackedScene" uid="uid://c1f86xpnyhg84" path="res://Assets/Scenes/JockeyChicken.tscn" id="10_sy34n"]
 
 [node name="Lvl 0" type="Node2D"]
 script = ExtResource("1_ovo5t")
@@ -64,6 +63,3 @@ position = Vector2(2687, 485)
 
 [node name="PowerShack" parent="." instance=ExtResource("8_y4vjc")]
 position = Vector2(2022, 464)
-
-[node name="Enemy" parent="." instance=ExtResource("10_sy34n")]
-position = Vector2(2321, 484)

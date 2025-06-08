@@ -90,6 +90,11 @@ func _on_continue_button_pressed():
 	DeathSound.stream = preload("res://Assets/Sounds/roblox-death-sound-effect.mp3")
 	DeathSound.volume_db = db + 30
 
+func _input(_event):
+	if Input.is_action_just_pressed("Back"):
+		var BackButton: Button = get_node("Back")
+		BackButton.emit_signal("pressed")
+
 func _on_back_pressed():
 	#Button to go back to the starting menu for different purposes
 	ButtonSound.play()

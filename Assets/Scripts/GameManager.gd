@@ -31,6 +31,8 @@ var AllowDrop: bool = true
 var PlantStates := {}
 
 #Global varialbes related to the power ups
+var PowerUpGotten: bool = false
+var PowerUpGottenTxt: String
 var ScrollStates := {}
 
 #Variables for the character customization
@@ -40,7 +42,7 @@ var Customization: Node2D
 #End game variables
 var StopWatch: Panel
 var EndGame: bool = false
-var DeathSceneStarted: bool = false
+var MatchWon: bool = false
 var save_path := "user://customization.cfg"
 
 #Volume

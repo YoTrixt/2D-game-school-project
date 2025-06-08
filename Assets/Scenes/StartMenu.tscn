@@ -177,7 +177,7 @@ metadata/_edit_group_ = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_66ct0")
 theme_override_font_sizes/font_size = 64
-text = "Version: Beta"
+text = "Version: 1.0.0"
 horizontal_alignment = 1
 vertical_alignment = 1
 

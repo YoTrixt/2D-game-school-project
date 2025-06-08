@@ -107,6 +107,12 @@ position = Vector2(2776, 592)
 [node name="Mushroom3" parent="Enemies" instance=ExtResource("7_kry63")]
 position = Vector2(3672, 593)
 
+[node name="Mushroom4" parent="Enemies" instance=ExtResource("7_kry63")]
+position = Vector2(199, 208)
+
+[node name="Mushroom5" parent="Enemies" instance=ExtResource("7_kry63")]
+position = Vector2(2299, 528)
+
 [node name="Consumables" type="Node2D" parent="."]
 
 [node name="PotatoPlant" parent="Consumables" instance=ExtResource("8_cy8pl")]
@@ -120,3 +126,6 @@ position = Vector2(912, 453)
 
 [node name="PowerUpConsumable" parent="Consumables" instance=ExtResource("12_jg1d2")]
 position = Vector2(121, 216)
+
+[node name="Mushroom" parent="." instance=ExtResource("7_kry63")]
+position = Vector2(1629, 561)

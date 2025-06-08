@@ -15,7 +15,7 @@ func _ready():
 
 func _process(delta):
 	#Main function
-	if Running and GameManager.PlayerAlive:
+	if Running and GameManager.PlayerAlive and !GameManager.MatchWon:
 		time += delta
 		msec = fmod(time, 1) * 100
 		seconds = fmod(time, 60)

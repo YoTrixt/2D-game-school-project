@@ -17,6 +17,7 @@ var Dir: Vector2
 var KnockbackForce = -20.0
 const Gravity = 900.0
 var CanGetHit: bool = true
+var Dropping: int
 
 #Variables for the Player character
 var PlayerInArea = false
@@ -35,6 +36,10 @@ func _process(delta):
 	if !is_on_floor():
 		velocity.y += Gravity * delta
 		velocity.x = 0.0
+	
+	if GameManager.MatchWon:
+		await get_tree().create_timer(0.5).timeout
+		queue_free()
 	
 	GameManager.ShroomDmg = EnemyDamage
 	GameManager.ShroomAttackZone = $ShroomAttackArea
@@ -55,7 +60,7 @@ func move(delta):
 		elif ReceivingDmg:
 			var KnockbackDir = position.direction_to(GameManager.PlayerBody.position) * KnockbackForce
 			velocity.x = KnockbackDir.x
-	elif Dead:
+	else:
 		velocity.x = 0.0
 
 func handle_animation():
@@ -107,6 +112,7 @@ func _on_hitbox_area_entered(area):
 		if Health <= MinHealth:
 			Health = MinHealth
 			Dead = true
+			Dropping = choose([1, 2])
 			SpawnPotato()
 
 func _on_shroom_attack_area_area_entered(area):
@@ -131,7 +137,10 @@ func getting_hit_cooldown(wait_time):
 
 func SpawnPotato():
 	#Spawns a potato upon the death of the enemy.
-	var PotatoInstance = Potato.instantiate()
-	PotatoInstance.global_position = $Marker2D.global_position
-	await get_tree().create_timer(1).timeout
-	get_parent().add_child(PotatoInstance)
+	if Dropping == 2:
+		var PotatoInstance = Potato.instantiate()
+		PotatoInstance.global_position = $Marker2D.global_position
+		await get_tree().create_timer(1).timeout
+		get_parent().add_child(PotatoInstance)
+	else:
+		pass

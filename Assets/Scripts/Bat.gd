@@ -4,8 +4,7 @@ class_name BatEnemy
 #Flying enemy type swift yet week attacks accompanied with no HP at all
 
 #General variables 
-var Speed = 30.0 
-var IsChasing: bool 
+var Speed = 30.0
 var MinHealth = 0.0
 var Health = 15.0
 var Dead: bool = false
@@ -14,6 +13,7 @@ var DealingDmg: bool = false
 var CanReceiveDmg: bool = true
 @onready var Potato = preload("res://Assets/Scenes/PotatoConsumable.tscn")
 var Dir: Vector2
+var Dropping: int
 
 #Variables for the Player character
 var PlayerInArea = false
@@ -32,34 +32,23 @@ func _process(delta):
 	GameManager.BatDmg = EnemyDamage
 	GameManager.BatAttackZone = $BatAttackArea
 	
-	if GameManager.PlayerAlive:
-		IsChasing = true
-	else:
-		IsChasing = false
+	if GameManager.MatchWon:
+		await get_tree().create_timer(0.5).timeout
+		queue_free()
 	
 	move(delta)
 	handle_animations()
 	
 
-func move(delta):
+func move(_delta):
 	#The movement function
 	if !Dead:
-		if !IsChasing:
-			velocity += Dir * Speed * delta
-		elif IsChasing:
-			velocity = position.direction_to(GameManager.PlayerBody.position) * Speed
-			Dir.x = abs(velocity.x) / velocity.x
+		velocity = position.direction_to(GameManager.PlayerBody.position) * Speed
+		Dir.x = abs(velocity.x) / velocity.x
 	elif Dead:
 		velocity.x = 0.0
 	
 	move_and_slide()
-
-func _on_direction_timer_timeout():
-	#Timer for the random wandering
-	$DirectionTimer.wait_time = choose([1.0, 1.5, 2.0])
-	if !IsChasing:
-		Dir = choose([Vector2.RIGHT, Vector2.UP, Vector2.LEFT, Vector2.DOWN])
-		print(Dir)
 
 func choose(array):
 	#Randomizer function
@@ -97,6 +86,7 @@ func _on_hitbox_area_entered(area):
 		if Health <= MinHealth:
 			Health = MinHealth
 			Dead = true
+			Dropping = choose([1, 2])
 			SpawnPotato()
 
 func _on_bat_attack_area_area_entered(area):
@@ -109,7 +99,8 @@ func _on_bat_attack_area_area_entered(area):
 
 func SpawnPotato():
 	#Spawn potato on death function
-	var PotatoInstance = Potato.instantiate()
-	PotatoInstance.global_position = $Marker2D.global_position
-	await get_tree().create_timer(1).timeout
-	get_parent().add_child(PotatoInstance)
+	if Dropping == 2:
+		var PotatoInstance = Potato.instantiate()
+		PotatoInstance.global_position = $Marker2D.global_position
+		await get_tree().create_timer(1).timeout
+		get_parent().add_child(PotatoInstance)

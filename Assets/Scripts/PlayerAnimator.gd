@@ -21,7 +21,7 @@ func _ready():
 
 func _process(_delta):
 	#Handles animations and character movement appearance such as direction
-	if !GameManager.PlayerAlive and !GameManager.DeathSceneStarted:
+	if !GameManager.PlayerAlive:
 		animation_player.play("Dead")
 		DyingSoundEffect.play()
 		var tree = get_tree()

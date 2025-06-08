@@ -104,25 +104,27 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -588.0
-offset_top = -281.5
-offset_right = 588.0
-offset_bottom = 281.5
+offset_left = -701.5
+offset_top = -321.0
+offset_right = 701.5
+offset_bottom = 321.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 40
 text = "Hello and Welcome to Slime Exploits!
 
-
 This game focuses on relaxed speedrunning. The Main goal of this game is to complete
-all the levels and reach the ending.
+all the levels and reach the end.
 In your journey you will meet monsters who are going to try and unalive you!
 Thus, you need to be thoroughly prepared to give it your all in order to survive.
 You will be playing as a humanoid creature who goes around collecting potatoes
 in order to unlock new levels and upgrade yourself.
 
 Collect potatoes by either defeating your enemies or interacting with plants
-and open the portal to the next dimension. "
+and open the portal to the next dimension. 
+
+At the end of your journey awaits a gruesome enemy by the name of Jockey Chicken!!! 
+Defeat him and the victory shall be yours!"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -160,7 +162,7 @@ Interact: F
 
 Attack: E
 
-Quit: ESC"
+Quit: Tab"
 horizontal_alignment = 1
 vertical_alignment = 1
 

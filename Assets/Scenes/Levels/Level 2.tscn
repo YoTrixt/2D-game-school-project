@@ -105,3 +105,15 @@ position = Vector2(1496, 100)
 
 [node name="Bat3" parent="Enemies" instance=ExtResource("8_cfcr7")]
 position = Vector2(2243, 315)
+
+[node name="Bat4" parent="Enemies" instance=ExtResource("8_cfcr7")]
+position = Vector2(3215, 99)
+
+[node name="Bat5" parent="Enemies" instance=ExtResource("8_cfcr7")]
+position = Vector2(979, 86)
+
+[node name="Bat6" parent="Enemies" instance=ExtResource("8_cfcr7")]
+position = Vector2(1804, 246)
+
+[node name="Bat7" parent="Enemies" instance=ExtResource("8_cfcr7")]
+position = Vector2(2685, 131)

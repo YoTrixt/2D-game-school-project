@@ -18,8 +18,8 @@ func _ready():
 
 func _on_health_upgrade_b_pressed():
 	#Health upgrade
-	if GameManager.PotatoCount >= 3:
-		GameManager.PotatoCount -= 3
+	if GameManager.PotatoCount >= 4:
+		GameManager.PotatoCount -= 1
 		GameManager.PlayerHP += 10
 		HealthTxt.text = str(GameManager.PlayerHP, " => ", (GameManager.PlayerHP + 10))
 		StrengthTxt.text = str(GameManager.PlayerDmg, " => ", (GameManager.PlayerDmg + 2.5))
@@ -29,8 +29,8 @@ func _on_health_upgrade_b_pressed():
 
 func _on_strength_upgrade_b_pressed():
 	#Strength upgrade
-	if GameManager.PotatoCount >= 3:
-		GameManager.PotatoCount -= 3
+	if GameManager.PotatoCount >= 4:
+		GameManager.PotatoCount -= 1
 		GameManager.PlayerDmg += 2.5
 		HealthTxt.text = str(GameManager.PlayerHP, " => ", (GameManager.PlayerHP + 10))
 		StrengthTxt.text = str(GameManager.PlayerDmg, " => ", (GameManager.PlayerDmg + 2.5))
@@ -40,8 +40,8 @@ func _on_strength_upgrade_b_pressed():
 
 func _on_speed_upgrade_b_pressed():
 	#Speed upgrade
-	if GameManager.PotatoCount >= 3:
-		GameManager.PotatoCount -= 3
+	if GameManager.PotatoCount >= 4:
+		GameManager.PotatoCount -= 1
 		GameManager.PlayerSpeed += 0.75
 		HealthTxt.text = str(GameManager.PlayerHP, " => ", (GameManager.PlayerHP + 10))
 		StrengthTxt.text = str(GameManager.PlayerDmg, " => ", (GameManager.PlayerDmg + 2.5))
@@ -51,16 +51,21 @@ func _on_speed_upgrade_b_pressed():
 
 func _on_jump_upgrade_b_pressed():
 	#Jump upgrade
-	if GameManager.PotatoCount >= 3:
-		GameManager.PotatoCount -= 3
+	if GameManager.PotatoCount >= 4:
+		GameManager.PotatoCount -= 1
 		GameManager.PlayerJump += 3
 		HealthTxt.text = str(GameManager.PlayerHP, " => ", (GameManager.PlayerHP + 10))
 		StrengthTxt.text = str(GameManager.PlayerDmg, " => ", (GameManager.PlayerDmg + 2.5))
 		SpeedTxt.text = str(GameManager.PlayerSpeed, " => ", (GameManager.PlayerSpeed + 0.75))
 		JumpTxt.text = str(GameManager.PlayerJump, " => ", (GameManager.PlayerJump + 3))
 
+func _input(_event):
+	if Input.is_action_just_pressed("Back"):
+		var BackButton: Button = get_node("ColorRect/Back")
+		BackButton.emit_signal("pressed")
 
 func _on_back_pressed():
 	#Button to go back to the games
 	ButtonSound.play()
+	await get_tree().create_timer(0.5).timeout
 	get_tree().change_scene_to_file("res://Assets/Scenes/Levels/Level 0.tscn")

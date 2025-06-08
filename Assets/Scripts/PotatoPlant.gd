@@ -31,7 +31,7 @@ func _process(_delta):
 			$AnimatedSprite2D.play("Trans1")
 		"Available":
 			$AnimatedSprite2D.play("Idle")
-			if PlayerInArea and Input.is_action_just_pressed("PickUp"):
+			if PlayerInArea and Input.is_action_just_pressed("Interact"):
 				State = "TransDown"
 				SpawnPotato()
 				$Transition.start()  # delay before becoming "Not Available"
