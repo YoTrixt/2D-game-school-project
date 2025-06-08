@@ -125,6 +125,7 @@ I have identified multiple risks with the project. I have made a table below wit
 2. Not knowing exactly how many lessons I have to complete the task at hand can make it difficult to plan accordingly. To solve this issue we have been given the right to use agile planning style which means I can change the planning if needed and adapt to the situation at hand.
 3. Due to my inexperience I may have set my goals too high which can greatly unmotivate me but also make me fall behind on my schedule and deadlines. My solution to that is to focus a lot more on the project planning and actually set proper and achievable goals that are neither too easy nor too difficult to accomplish.
 
+<br>
 
 ## Results:
 The game has now been completed with a few small changes compared to the project plan. 
@@ -134,6 +135,7 @@ The game has now been completed with a few small changes compared to the project
 | 1  | Interactable Npcs | Weren't added |
 | 2  | Skins | Created a character customziation |
 | 3  | Naming rule | Some things had to be named differently due to technical issues |
+
 
 ### Personal comment: 
 Making this game has taught me a lot. At times it was difficult and things just didn't work out, however, after persisting over and over again I could finally complete the game. I learned the importance of planning, the difficulties that game developers face on daily basis, the need to save your work at all times and how to make a 2D game in general using Godot.
