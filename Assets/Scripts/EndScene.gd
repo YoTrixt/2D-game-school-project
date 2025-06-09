@@ -2,6 +2,7 @@ extends Node2D
 #The scene that plays when the player dies and the game is lost
 
 func _ready():
+	# Onready properties
 	BgMusic.stop()
 	Potato_Counter.visible = false
 	Health_Counter.visible = false

@@ -14,27 +14,30 @@ func _ready():
 	var db = -80.0 if linear == 0 else 20.0 * log(linear) / log(10)
 	Sound.stream = preload("res://Assets/Sounds/ding-sound-246413.mp3")
 	Sound.volume_db = db + 20
-
+	
+	# Applies the unique id to the scroll
 	ScrollId = generate_unique_id()
 	if GameManager.ScrollStates == null:
 		GameManager.ScrollStates = {}
-
+	
 	# Restore state if previously picked up
 	if GameManager.ScrollStates.has(ScrollId):
 		State = GameManager.ScrollStates[ScrollId]
 	else:
 		GameManager.ScrollStates[ScrollId] = State
-
+	
 	if State == "Not Available":
 		$AnimatedSprite2D.play("Dead")
 		$PickUpArea/CollisionShape2D.disabled = true
 
 func generate_unique_id() -> String:
+	# Generates a unique id
 	var level_name = get_tree().current_scene.name
 	var pos = global_position.round()
 	return level_name + "_scroll_" + str(pos.x) + "_" + str(pos.y)
 
 func _on_pick_up_area_body_entered(body):
+	# Gets picked up by the Player Character on body enter
 	if body is PlayerController and State == "Available":
 		Sound.play()
 		$AnimatedSprite2D.play("Consumed")
@@ -46,10 +49,12 @@ func _on_pick_up_area_body_entered(body):
 		await get_tree().create_timer(0.8).timeout
 
 func choose(array):
+	# Randomizing function
 	array.shuffle()
 	return array.front()
 
 func apply_power_up():
+	#Applies the correct power up and announces it using global variables
 	match PowerUpAbility:
 		1:
 			GameManager.PlayerHP += 5

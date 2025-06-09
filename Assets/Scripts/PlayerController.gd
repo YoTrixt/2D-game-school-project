@@ -1,5 +1,6 @@
 extends CharacterBody2D
 class_name PlayerController
+# The main script for the Player Character's movement and actions
 
 # General variables
 @onready var Health = GameManager.PlayerHP
@@ -17,16 +18,18 @@ var JumpMultiplier = -30.0
 var direction = 0
 
 func _ready():
+	# Onready properties
 	$PowerUpTitle.position = $PowerUpMarker.position
 	$PowerUpTitle.visible = false
 	$Camera2D.enabled = false
 	set_physics_process(false)
 	
+	# Combat variables
 	GameManager.PlayerBody = self
 	GameManager.PlayerAttackZone = $AttackZone
-	
 	AttackZoneCollision.disabled = true
 	
+	# Loads the mastervolume
 	var linear = GameManager.MasterVolume / 100.0
 	var db = -80.0 if linear == 0 else 20.0 * log(linear) / log(10)
 	
@@ -35,6 +38,7 @@ func _ready():
 	AttackSound.volume_db = db + 25
 
 func _process(_delta):
+	# Combat 
 	if !Dead:
 		if Input.is_action_just_pressed("Attack") and is_on_floor() and GameManager.AllowAttack:
 			$AttackingSound.play()
@@ -55,13 +59,16 @@ func _process(_delta):
 		$PowerUpTitle.visible = false
 
 func toggle_attack_collision():
+	# Turns on/off the collision shape for combat purposes
 	AttackZoneCollision.disabled = false
 	await get_tree().create_timer(1).timeout
 	AttackZoneCollision.disabled = true
 
 func _physics_process(delta):
+	# Global Hitbox
 	GameManager.PlayerHitbox = $Hitbox
 	
+	# General physics and movement
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	else:
@@ -83,6 +90,7 @@ func _physics_process(delta):
 		move_and_slide()
 
 func check_hitbox():
+	# Checks hitbox in order to take damage
 	var HitboxAreas = $Hitbox.get_overlapping_areas()
 	var Damage: float = 0
 	if HitboxAreas:
@@ -92,10 +100,12 @@ func check_hitbox():
 		elif Hitbox.get_parent() is BatEnemy:
 			Damage = GameManager.BatDmg
 	
+	# Checks if the damage cooldown is over
 	if CanReceiveDmg:
 		take_damage(Damage)
 
 func take_damage(Damage):
+	# The function to take damage
 	if Damage != 0:
 		if Health > 0:
 			Health -= Damage
@@ -111,11 +121,13 @@ func take_damage(Damage):
 			GameManager.GettingHit = false
 
 func take_damage_cooldown(WaitTime):
+	# Creates a cooldown in order to not insta die
 	CanReceiveDmg = false
 	await get_tree().create_timer(WaitTime).timeout
 	CanReceiveDmg = true
 
 func refresh_stats():
+	# Refreshes stats from the upgrade menu
 	PlayerDamage = GameManager.PlayerDmg
 	PlayerSpeed = GameManager.PlayerSpeed
 	JumpPower = GameManager.PlayerJump

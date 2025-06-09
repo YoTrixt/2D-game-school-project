@@ -1,8 +1,8 @@
 extends Node2D
-#This script is for appearance and animation of the character
-#This helps to create a clear boundary between appearance code and actual code in PlayerController.gd
+# This script is for appearance and animation of the character
+# This helps to create a clear boundary between appearance code and actual code in PlayerController.gd
 
-#General variables
+# General variables
 @export var animation_player : AnimationPlayer
 @onready var AttackZone: Area2D = get_parent().get_node("AttackZone")
 @onready var Head: Sprite2D = $Head
@@ -15,12 +15,12 @@ var sprites: Array[Sprite2D]
 var last_direction := 1  # 1 = right, -1 = left
 
 func _ready():
-	#Ready function for the customization
+	# Ready function for the customization
 	sprites = [Head, Body, Scarf, Eyes, Outline, Extra]
 	GameManager.Character = self
 
 func _process(_delta):
-	#Handles animations and character movement appearance such as direction
+	# Handles animations and character movement appearance such as direction
 	if !GameManager.PlayerAlive:
 		animation_player.play("Dead")
 		DyingSoundEffect.play()
@@ -62,7 +62,7 @@ func _process(_delta):
 
 
 func set_color(color_name, color):
-	#Function for the customization
+	# Function for the customization
 	match color_name:
 		"Head": 
 			$Head.self_modulate = color
@@ -77,6 +77,6 @@ func set_color(color_name, color):
 
 
 func _on_attack_cooldown_timeout():
-	#Returns the physics to the player after the attack is done
+	# Returns the physics to the player after the attack is done
 	GameManager.IsDealingDamage = false
 	GameManager.PlayerBody.set_physics_process(true)

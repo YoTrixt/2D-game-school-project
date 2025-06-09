@@ -71,7 +71,7 @@ func load_customization():
 		Character.set_color(part, color)
 
 func _on_continue_button_pressed():
-	#Button to start the game + works as a secondary onready 
+	# Button to start the game + works as a secondary onready 
 	ButtonSound.play()
 	get_tree().change_scene_to_file("res://Assets/Scenes/Levels/Level 0.tscn")
 	TimeCounter.visible = true
@@ -91,11 +91,12 @@ func _on_continue_button_pressed():
 	DeathSound.volume_db = db + 30
 
 func _input(_event):
+	# Easier access to the BackButton
 	if Input.is_action_just_pressed("Back"):
 		var BackButton: Button = get_node("Back")
 		BackButton.emit_signal("pressed")
 
 func _on_back_pressed():
-	#Button to go back to the starting menu for different purposes
+	# Button to go back to the starting menu for different purposes
 	ButtonSound.play()
 	get_tree().change_scene_to_file("res://Assets/Scenes/StartMenu.tscn")

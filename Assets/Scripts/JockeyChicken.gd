@@ -1,5 +1,7 @@
 extends CharacterBody2D
+# The main boss of the game whom you gotta hunt down in order to win
 
+# General variables
 var CanGetHit: bool = true
 var Health = 45
 var MinHealth = 0
@@ -48,20 +50,22 @@ func _on_hitbox_area_entered(area):
 			handle_death()
 
 func handle_death():
-		GameManager.MatchWon = true
-		CanGetHit = false
-		$AnimatedSprite2D.play("Dead")
-		velocity.x = 0.0
-		await get_tree().create_timer(2).timeout
-		get_tree().change_scene_to_file("res://Assets/Scenes/WinningScene.tscn")
+	# Handles the death of the boss
+	GameManager.MatchWon = true
+	CanGetHit = false
+	$AnimatedSprite2D.play("Dead")
+	velocity.x = 0.0
+	await get_tree().create_timer(2).timeout
+	get_tree().change_scene_to_file("res://Assets/Scenes/WinningScene.tscn")
 
 func getting_hit_cooldown(wait_time):
-	#Cooldown to not insta kill the enemy by spamming attack
+	# Cooldown to not insta kill the enemy by spamming attack
 	CanGetHit = false
 	await get_tree().create_timer(wait_time).timeout
 	CanGetHit = true
 
 func start_running():
+	# Starts running away from the player after being hit
 	IsRunning = true
 	print("The boss is running")
 	await get_tree().create_timer(7.5).timeout
@@ -69,13 +73,13 @@ func start_running():
 	print("The boss is not running.")
 
 func _on_direction_timer_timeout():
-	#Timer for the randomized wandering
+	# Timer for the randomized wandering
 	$DirectionTimer.wait_time = choose([1.5,2,2.5])
 	if !IsRunning:
 		Dir = choose([Vector2.RIGHT, Vector2.LEFT])
 		velocity.x = 0.0
 
 func choose(array):
-	#Randomizer function
+	# Randomizer function
 	array.shuffle()
 	return array.front()

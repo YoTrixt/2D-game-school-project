@@ -15,11 +15,8 @@ var CanReceiveDmg: bool = true
 var Dir: Vector2
 var Dropping: int
 
-#Variables for the Player character
-var PlayerInArea = false
-
 func _ready():
-	#Loads the mastervolume on ready
+	# Loads the mastervolume on ready
 	var linear = GameManager.MasterVolume / 100.0
 	var db = -80.0 if linear == 0 else 20.0 * log(linear) / log(10)
 	
@@ -28,7 +25,7 @@ func _ready():
 	AttackSound.volume_db = db + 15
 
 func _process(delta):
-	#Chasing mechanic + movement function call and global variables
+	# Chasing mechanic + movement function call and global variables
 	GameManager.BatDmg = EnemyDamage
 	GameManager.BatAttackZone = $BatAttackArea
 	
@@ -38,10 +35,9 @@ func _process(delta):
 	
 	move(delta)
 	handle_animations()
-	
 
 func move(_delta):
-	#The movement function
+	# The movement function
 	if !Dead:
 		velocity = position.direction_to(GameManager.PlayerBody.position) * Speed
 		Dir.x = abs(velocity.x) / velocity.x
@@ -51,12 +47,12 @@ func move(_delta):
 	move_and_slide()
 
 func choose(array):
-	#Randomizer function
+	# Randomizer function
 	array.shuffle()
 	return array.front()
 
 func handle_animations():
-	#Function for handling the animations according to the if statements
+	# Function for handling the animations according to the if statements
 	var AnimSprite = $AnimatedSprite2D
 	if !Dead and !DealingDmg:
 		AnimSprite.play("Idle")
@@ -73,13 +69,13 @@ func handle_animations():
 		AnimSprite.play("Attack")
 
 func handle_death():
-	#Handles the death of the bat
+	# Handles the death of the bat
 	DyingSoundEffect.play()
 	await get_tree().create_timer(1).timeout
 	self.queue_free()
 
 func _on_hitbox_area_entered(area):
-	#Main combat function
+	# Main combat function
 	if area == GameManager.PlayerAttackZone and CanReceiveDmg:
 		var Dmg = GameManager.PlayerDmg
 		Health -= Dmg
@@ -90,7 +86,7 @@ func _on_hitbox_area_entered(area):
 			SpawnPotato()
 
 func _on_bat_attack_area_area_entered(area):
-	#Seconday combat function
+	# Seconday combat function
 	if area == GameManager.PlayerHitbox:
 		DealingDmg = true
 		$EnemyAttackingSound.play()
@@ -98,7 +94,7 @@ func _on_bat_attack_area_area_entered(area):
 		DealingDmg = false
 
 func SpawnPotato():
-	#Spawn potato on death function
+	# Spawn potato on death function
 	if Dropping == 2:
 		var PotatoInstance = Potato.instantiate()
 		PotatoInstance.global_position = $Marker2D.global_position
